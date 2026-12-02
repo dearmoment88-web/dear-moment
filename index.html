@@ -83,7 +83,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
     </style>
-    <link rel="stylesheet" href="tailwind.css?v=12">
+    <link rel="stylesheet" href="tailwind.css?v=13">
 </head>
 <body class="text-slate-800 flex flex-col min-h-screen bg-slate-50">
 
@@ -228,7 +228,22 @@
                     <div class="sm:col-span-2 bg-white border border-gray-200 text-slate-700 rounded-xl px-4 py-3 flex items-start gap-3"><i class="far fa-envelope text-slate-400 mt-1"></i> <span data-i18n="pkg-info-request"><strong>Maternity or graduation photos?</strong> Please request them separately via <a href="https://www.instagram.com/dear_moment88/" target="_blank" rel="noopener" class="underline font-semibold text-slate-900">Instagram DM</a> or <a href="mailto:dearmoment88@gmail.com" class="underline font-semibold text-slate-900">email</a>.</span></div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto mb-12">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto mb-12">
+                    <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm flex flex-col hover:shadow-md transition-shadow">
+                        <div class="mb-6">
+                            <span class="text-sm font-semibold text-slate-500 tracking-wider uppercase" data-i18n="pkg-mini">Mini</span>
+                            <h3 class="text-4xl font-bold text-slate-900 mt-2">$450</h3>
+                        </div>
+                        <ul class="space-y-4 mb-8 text-slate-600 flex-grow text-sm">
+                            <li class="flex items-start gap-3"><i class="far fa-clock text-slate-400 mt-1"></i> <span data-i18n="pkg-mini-time">1 Hour</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-camera-retro text-slate-400 mt-1"></i> <span data-i18n="pkg-mini-photos">10 Retouched Photos</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-map-marker-alt text-slate-400 mt-1"></i> <span data-i18n="pkg-mini-loc">1 Location (City, Fitzroy Gardens or Carlton Gardens only)</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-tshirt text-slate-400 mt-1"></i> <span data-i18n="pkg-mini-fit">Single Outfit (No Outfit Change)</span></li>
+                            <li class="flex items-start gap-3"><i class="far fa-images text-slate-400 mt-1"></i> <span data-i18n="pkg-mini-orig">+300 Originals</span></li>
+                        </ul>
+                        <button onclick="goToBookingAndSelect('Mini')" class="block w-full text-center bg-slate-900 text-white font-medium py-3 rounded-lg hover:bg-slate-800 transition-colors mt-auto" data-i18n="pkg-mini-btn">Book Mini</button>
+                    </div>
+
                     <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm flex flex-col hover:shadow-md transition-shadow">
                         <div class="mb-6">
                             <span class="text-sm font-semibold text-slate-500 tracking-wider uppercase" data-i18n="pkg-1h">Moment</span>
@@ -571,6 +586,7 @@
                                 <label class="block text-xs font-bold text-slate-600 mb-1 uppercase tracking-wide" data-i18n="lbl-pkg">Selected Package *</label>
                                 <select id="package-select" required onchange="updateDynamicDepositEstimate()" class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-slate-900 focus:border-slate-900 outline-none transition-all text-sm bg-white">
                                     <option value="" disabled selected data-i18n="opt-choose-pkg">Choose a package</option>
+                                    <option value="Mini">Mini – 1 Hour ($450)</option>
                                     <option value="Moment">Moment – 2 Hours ($750)</option>
                                     <option value="Story">Story – 3 Hours ($1,200)</option>
                                 </select>
@@ -742,6 +758,7 @@
                 "about-p1": "From the very beginning of my photography journey, I wanted to do more than just take photos. I wanted to tell stories through them. So, how would you like your precious moments to be remembered?",
                 "about-p2": "Beautiful colors and poses matter, but what I think about most is how to capture your true self through a story. Not photos that are consumed in the moment and forgotten, but ones you look back at 10 years from now and smile, remembering exactly how that day felt. That is what I aim for. Why not take a moment to think about your story together with me?",
                 "pricing-title": "Investment & Packages",
+                "pkg-mini": "Mini", "pkg-mini-time": "1 Hour", "pkg-mini-photos": "10 Retouched Photos", "pkg-mini-loc": "1 Location (City, Fitzroy Gardens or Carlton Gardens only)", "pkg-mini-fit": "Single Outfit (No Outfit Change)", "pkg-mini-orig": "+300 Originals", "pkg-mini-btn": "Book Mini",
                 "pkg-1h": "Moment", "pkg-1h-time": "2 Hours", "pkg-1h-photos": "25 Retouched Photos", "pkg-1h-loc": "2 Locations", "pkg-1h-fit": "Single Outfit (No Outfit Change)", "pkg-1h-orig": "+800 Originals", "pkg-1h-btn": "Book Moment",
                 "pr-retouch-title": "Retouching", "pr-retouch-yes": "<strong>Included:</strong> Color, brightness, straightening and skin blemishes, kept natural.",
                 "pr-retouch-no": "<strong>Not included:</strong> Face or body reshaping (making any part slimmer, smaller or bigger), and any other artificial edits such as smoothing clothing wrinkles or changing hair.",
@@ -831,6 +848,7 @@
                 "about-p1": "저는 사진을 시작할 때부터 단순히 사진을 찍는 게 아니라 사진에 이야기를 담고 싶었습니다. 여러분은 여러분의 소중한 순간을 어떻게 담고 싶으신가요?",
                 "about-p2": "예쁜 색감, 포즈들도 중요하지만 가장 중요한 건 여러분의 진짜 모습을 어떤 이야기로 담느냐를 항상 생각합니다. 단순히 일시적으로 소비되는 사진이 아닌 10년 그리고 그 이상의 시간이 흐른 후에 여러분이 사진을 다시 보았을 때 웃으며 그 순간을 추억할 수 있는 사진을 담는 게 저의 고민이자 목표입니다. 여러분의 소중한 순간들을 저와 함께 고민해 보시는 건 어떠실까요?",
                 "pricing-title": "패키지 및 구성 안내",
+                "pkg-mini": "미니", "pkg-mini-time": "1 시간 촬영", "pkg-mini-photos": "정밀 보정본 10장", "pkg-mini-loc": "촬영지 1곳 (시티, 피츠로이 가든, 칼튼 가든 중 선택)", "pkg-mini-fit": "단일 의상 (환복 불가)", "pkg-mini-orig": "전체 원본 300장+ 제공", "pkg-mini-btn": "미니 신청하기",
                 "pkg-1h": "모먼트", "pkg-1h-time": "2 시간 촬영", "pkg-1h-photos": "정밀 보정본 25장", "pkg-1h-loc": "촬영지 2곳", "pkg-1h-fit": "단일 의상 (환복 불가)", "pkg-1h-orig": "전체 원본 800장+ 제공", "pkg-1h-btn": "모먼트 신청하기",
                 "pr-retouch-title": "보정 안내", "pr-retouch-yes": "<strong>보정 범위:</strong> 색감, 밝기, 수평, 피부 잡티를 자연스러운 선에서 보정합니다.",
                 "pr-retouch-no": "<strong>보정 불가:</strong> 얼굴이나 신체 특정 부위를 줄이거나 키우는 성형 보정, 옷 주름 펴기나 헤어 변형 등 그 외 인위적인 보정은 하지 않습니다.",
@@ -1258,7 +1276,8 @@
             const packageVal = document.getElementById('package-select').value;
 
             let finalPrice = 0;
-            if (packageVal === 'Moment') finalPrice = 750;
+            if (packageVal === 'Mini') finalPrice = 450;
+            else if (packageVal === 'Moment') finalPrice = 750;
             else if (packageVal === 'Story') finalPrice = 1200;
 
             document.getElementById('display-deposit-amount').textContent = `$${(finalPrice / 2).toFixed(2)}`;
@@ -1277,7 +1296,8 @@
             const selectedDate = document.getElementById('final-date').textContent;
 
             let finalPrice = 0;
-            if (packageVal === 'Moment') finalPrice = 750;
+            if (packageVal === 'Mini') finalPrice = 450;
+            else if (packageVal === 'Moment') finalPrice = 750;
             else if (packageVal === 'Story') finalPrice = 1200;
 
             // Record exactly which terms the client saw and when they agreed
