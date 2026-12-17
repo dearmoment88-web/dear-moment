@@ -1442,7 +1442,7 @@
                     {
                         id: 'garden',
                         icon: 'fa-leaf',
-                        title: isKo ? '가든 (피츠로이 or 칼튼 가든)' : 'Garden (Fitzroy or Carlton Gardens)'
+                        title: isKo ? '가든 (피츠로이 · 칼튼 가든)' : 'Garden (Fitzroy or Carlton Gardens)'
                     }
                 ];
 
@@ -1475,7 +1475,7 @@
         function getLocationLabel(style = selectedLocationStyle) {
             const isKo = currentLang === 'KO';
             if (style === 'garden') {
-                return isKo ? '가든 (피츠로이 or 칼튼 가든)' : 'Garden (Fitzroy or Carlton Gardens)';
+                return isKo ? '가든 (피츠로이 · 칼튼 가든)' : 'Garden (Fitzroy or Carlton Gardens)';
             }
             return isKo ? '시티' : 'City';
         }
@@ -1586,12 +1586,12 @@
 
             if (pkg.id === 'Mini') {
                 lightNote.innerHTML = isKo
-                    ? `<i class="fas fa-sun text-amber-500 mr-1.5"></i>가든(피츠로이 · 칼튼 가든) 촬영은 ${allowMorningGarden ? `${fmtHour(8)} 및 ` : ''}${fmtHour(eveningGardenStart)} 이후 시간대에 진행됩니다.`
-                    : `<i class="fas fa-sun text-amber-500 mr-1.5"></i>Garden shoots (Fitzroy or Carlton Gardens) are available at ${allowMorningGarden ? `${fmtHour(8)} and ` : ''}${fmtHour(eveningGardenStart)} onwards.`;
+                    ? `<i class="fas fa-sun text-amber-500 mr-1.5"></i>부드러운 자연광 촬영을 위해 가든(피츠로이 · 칼튼 가든)은 ${allowMorningGarden ? `${fmtHour(8)} 및 ` : ''}${fmtHour(eveningGardenStart)} 이후 시간대에 진행됩니다.`
+                    : `<i class="fas fa-sun text-amber-500 mr-1.5"></i>For the softest natural light, garden sessions (Fitzroy or Carlton Gardens) are available at ${allowMorningGarden ? `${fmtHour(8)} and ` : ''}${fmtHour(eveningGardenStart)} onwards.`;
             } else {
                 lightNote.innerHTML = isKo
-                    ? `<i class="fas fa-sun text-amber-500 mr-1.5"></i>${fmtHour(9)} ~ ${fmtHour(eveningGardenStart - 1)} 시작 시간대는 한낮 강한 햇빛으로 인해 <strong>가든 촬영이 불가</strong>합니다.`
-                    : `<i class="fas fa-sun text-amber-500 mr-1.5"></i><strong>Garden shoots are not available</strong> for start times between ${fmtHour(9)} and ${fmtHour(eveningGardenStart - 1)} due to harsh midday sun.`;
+                    ? `<i class="fas fa-sun text-amber-500 mr-1.5"></i>부드러운 자연광을 위해 가든·해변 등 야외 장소는 <strong>전 지역 가능</strong> 시간대(${allowMorningGarden ? `${fmtHour(8)} 및 ` : ''}${fmtHour(eveningGardenStart)} 이후)에 진행되며, 한낮 시간대(${fmtHour(9)} ~ ${fmtHour(eveningGardenStart - 1)})는 그늘이 있는 <strong>시티(CBD) 전용</strong>으로 진행됩니다.`
+                    : `<i class="fas fa-sun text-amber-500 mr-1.5"></i>For the softest natural light, open outdoor locations (gardens, beaches, etc.) are scheduled during <strong>All Locations</strong> slots (${allowMorningGarden ? `${fmtHour(8)} &amp; ` : ''}${fmtHour(eveningGardenStart)} onwards). Midday slots (${fmtHour(9)} – ${fmtHour(eveningGardenStart - 1)}) are reserved for shaded <strong>City (CBD)</strong> spots.`;
             }
 
             if (!selectedDateStr) {
@@ -1626,8 +1626,10 @@
                     badge = selectedLocationStyle === 'garden'
                         ? `<span class="text-xs px-2 py-0.5 rounded bg-emerald-50 text-emerald-900 font-medium">${isKo ? '가든' : 'Garden'}</span>`
                         : `<span class="text-xs px-2 py-0.5 rounded bg-gray-100 text-slate-600 font-medium">${isKo ? '시티' : 'City'}</span>`;
-                } else if (!s.gardenOk) {
-                    badge = `<span class="text-xs px-2 py-0.5 rounded bg-amber-50 text-amber-900 font-medium">${isKo ? '가든 촬영 불가' : 'Garden Not Available'}</span>`;
+                } else {
+                    badge = s.gardenOk
+                        ? `<span class="text-xs px-2 py-0.5 rounded bg-emerald-50 text-emerald-900 font-medium">${isKo ? '전 지역 가능' : 'All Locations'}</span>`
+                        : `<span class="text-xs px-2 py-0.5 rounded bg-gray-100 text-slate-600 font-medium">${isKo ? '시티 전용' : 'City Only'}</span>`;
                 }
 
                 if (s.status === 'available') {
