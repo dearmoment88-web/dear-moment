@@ -1606,11 +1606,10 @@
             heading.textContent = formatPrettyDate(selectedDateStr);
             const slots = getDateSlots(selectedDateStr);
             const availableSlots = slots.filter(s => s.status === 'available');
-            const displaySlots = slots.filter(s => s.status !== 'filtered');
 
             subInfo.textContent = isKo
-                ? `예약 가능 ${availableSlots.length}개 · 촬영 간 ${bufferHours}시간 이동 여유 자동 적용`
-                : `${availableSlots.length} start times available · ${bufferHours}h travel buffer applied`;
+                ? `예약 가능한 시간 ${availableSlots.length}개`
+                : `${availableSlots.length} available times`;
 
             if (availableSlots.length === 0) {
                 grid.innerHTML = `<div class="col-span-full p-4 bg-slate-50 border border-gray-200 rounded-xl text-xs text-slate-500 text-center">${
@@ -1619,7 +1618,7 @@
                 return;
             }
 
-            grid.innerHTML = displaySlots.map(s => {
+            grid.innerHTML = availableSlots.map(s => {
                 const rangeTxt = fmtRange(s.start, s.end);
                 let badge = '<span></span>';
                 if (pkg.id === 'Mini') {
@@ -1632,29 +1631,15 @@
                         : `<span class="text-xs px-2 py-0.5 rounded bg-gray-100 text-slate-600 font-medium">${isKo ? '가든·바다 외 전 지역' : 'Except Gardens & Beaches'}</span>`;
                 }
 
-                if (s.status === 'available') {
-                    return `
-                        <button type="button" onclick="selectTimeSlot(${s.start})" class="slot-btn ${selectedStartHour === s.start ? 'selected' : ''}">
-                            <div class="font-bold text-sm mb-1.5">${rangeTxt}</div>
-                            <div class="flex items-center justify-between gap-2">
-                                ${badge}
-                                <span class="text-xs font-semibold text-slate-700 shrink-0">${isKo ? '선택 →' : 'Select →'}</span>
-                            </div>
-                        </button>
-                    `;
-                } else {
-                    const reasonTxt = s.reason === 'buffer'
-                        ? (isKo ? '이동 시간 마감' : 'Travel Buffer')
-                        : s.reason === 'hold'
-                            ? (isKo ? '임시 홀드 중' : 'Temporarily Held')
-                            : (isKo ? '예약 마감' : 'Booked');
-                    return `
-                        <div class="slot-blocked">
-                            <div class="font-medium text-sm line-through text-slate-400 mb-1">${rangeTxt}</div>
-                            <div class="text-xs text-slate-400">${reasonTxt}</div>
+                return `
+                    <button type="button" onclick="selectTimeSlot(${s.start})" class="slot-btn ${selectedStartHour === s.start ? 'selected' : ''}">
+                        <div class="font-bold text-sm mb-1.5">${rangeTxt}</div>
+                        <div class="flex items-center justify-between gap-2">
+                            ${badge}
+                            <span class="text-xs font-semibold text-slate-700 shrink-0">${isKo ? '선택 →' : 'Select →'}</span>
                         </div>
-                    `;
-                }
+                    </button>
+                `;
             }).join('');
         }
 
