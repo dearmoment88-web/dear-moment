@@ -1629,7 +1629,7 @@
                 } else {
                     badge = s.gardenOk
                         ? `<span class="text-xs px-2 py-0.5 rounded bg-emerald-50 text-emerald-900 font-medium">${isKo ? '전 지역 가능' : 'All Locations'}</span>`
-                        : `<span class="text-xs px-2 py-0.5 rounded bg-gray-100 text-slate-600 font-medium">${isKo ? '가든·바다 외 전 지역' : 'Excl. Gardens & Beach'}</span>`;
+                        : `<span class="text-xs px-2 py-0.5 rounded bg-gray-100 text-slate-600 font-medium">${isKo ? '가든·바다 외 전 지역' : 'All Except Gardens & Beach'}</span>`;
                 }
 
                 if (s.status === 'available') {
@@ -1638,7 +1638,7 @@
                             <div class="font-bold text-sm mb-1.5">${rangeTxt}</div>
                             <div class="flex items-center justify-between gap-2">
                                 ${badge}
-                                <span class="text-xs font-semibold text-slate-700">${isKo ? '선택 →' : 'Select →'}</span>
+                                <span class="text-xs font-semibold text-slate-700 shrink-0">${isKo ? '선택 →' : 'Select →'}</span>
                             </div>
                         </button>
                     `;
