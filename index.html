@@ -539,7 +539,7 @@
                             <div id="booking-package-cards" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
                         </div>
 
-                        <div class="pt-6 border-t border-gray-100">
+                        <div id="step1-location-section" class="hidden pt-6 border-t border-gray-100">
                             <h3 class="text-lg font-bold text-slate-900 mb-4" data-i18n="step1-loc-title">2. Choose Location</h3>
                             <div id="booking-location-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
                         </div>
@@ -900,7 +900,7 @@
                 "faq-a5": "Cancel within 3 days of booking for a full deposit refund; after that, the deposit is non-refundable. If your shoot is less than a week away, no refund is available even within those 3 days. (e.g., booked on 1 Oct → cancel by 4 Oct for a refund.) Rescheduling is free once (subject to availability), and further changes incur an additional fee.",
                 "faq-q6": "Can you slim my face or body in retouching?",
                 "faq-a6": "No. Retouching covers color grading, brightness and skin blemishes only — not structural alterations such as body slimming or facial reshaping, or artificial edits such as smoothing clothing wrinkles or changing hair, to preserve your authentic self.",
-                "book-title": "Book Your Session", "book-subtitle": "Choose your package and location first to view exact available start times.",
+                "book-title": "Book Your Session", "book-subtitle": "Choose your package to view exact available dates and start times.",
                 "step1-pkg-title": "1. Choose Your Package",
                 "step1-pkg-desc": "Select your session length first so we can show exact available start times. (Pre-wedding, registry wedding & couple shoots only.)",
                 "step1-loc-title": "2. Choose Location",
@@ -990,7 +990,7 @@
                 "faq-a5": "예약 후 3일 이내에 취소하시면 예약금이 전액 환불되며, 그 이후에는 환불되지 않습니다. 단, 촬영일까지 1주일이 안 남은 경우에는 3일 이내라도 환불되지 않습니다. (예: 10월 1일에 예약 → 10월 4일까지 취소 시 환불) 일정 변경은 1회에 한해 무료이며(작가 일정과 겹치지 않는 경우), 추가 변경 시 별도 비용이 발생합니다.",
                 "faq-q6": "얼굴이나 몸매 보정(성형 보정)도 가능한가요?",
                 "faq-a6": "아니요. 보정은 색감, 밝기, 피부 잡티 등 자연스러운 범위에서만 진행하며, 신체나 얼굴 형태를 바꾸는 성형 보정이나 옷 주름 펴기, 헤어 변형 같은 인위적인 보정은 하지 않습니다.",
-                "book-title": "촬영 예약 신청", "book-subtitle": "패키지와 촬영 장소를 먼저 선택하시면 예약 가능한 정확한 시작 시간을 바로 확인하실 수 있습니다.",
+                "book-title": "촬영 예약 신청", "book-subtitle": "패키지를 선택하시면 예약 가능한 정확한 날짜와 시작 시간을 바로 확인하실 수 있습니다.",
                 "step1-pkg-title": "1. 패키지 선택",
                 "step1-pkg-desc": "패키지를 먼저 선택하면 촬영 시간에 맞춰 가능한 시작 시간만 자동으로 표시됩니다. (프리웨딩 · 레지스트리 웨딩 · 커플 촬영 전용)",
                 "step1-loc-title": "2. 촬영 장소 선택",
@@ -1390,7 +1390,7 @@
                     if (buffered) {
                         status = 'blocked';
                         reason = 'buffer';
-                    } else if (selectedLocationStyle === 'garden' && !gardenOk) {
+                    } else if (pkg.id === 'Mini' && selectedLocationStyle === 'garden' && !gardenOk) {
                         status = 'filtered';
                         reason = 'city_only';
                     } else if (pkg.id === 'Mini' && weekday && s === 12) {
@@ -1427,32 +1427,37 @@
             }).join('');
 
             const isMini = selectedPackageId === 'Mini';
-            const locItems = [
-                {
-                    id: 'city',
-                    icon: 'fa-city',
-                    title: isKo ? '시티' : (isMini ? 'City' : 'City Only')
-                },
-                {
-                    id: 'garden',
-                    icon: 'fa-leaf',
-                    title: isMini
-                        ? (isKo ? '가든' : 'Garden')
-                        : (isKo ? '시티 & 가든' : 'City & Garden')
-                }
-            ];
+            const locSection = document.getElementById('step1-location-section');
+            if (locSection) {
+                locSection.classList.toggle('hidden', !isMini);
+            }
 
-            locContainer.innerHTML = locItems.map(l => {
-                const active = selectedLocationStyle === l.id;
-                return `
-                    <button type="button" onclick="selectBookingLocation('${l.id}')" class="choice-card ${active ? 'active' : ''} rounded-2xl p-4 text-left flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-xl ${active ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600'} flex items-center justify-center shrink-0">
-                            <i class="fas ${l.icon} text-sm"></i>
-                        </div>
-                        <div class="font-bold text-slate-900 text-sm">${l.title}</div>
-                    </button>
-                `;
-            }).join('');
+            if (isMini) {
+                const locItems = [
+                    {
+                        id: 'city',
+                        icon: 'fa-city',
+                        title: isKo ? '시티' : 'City'
+                    },
+                    {
+                        id: 'garden',
+                        icon: 'fa-leaf',
+                        title: isKo ? '가든 (피츠로이 or 칼튼 가든)' : 'Garden (Fitzroy or Carlton Gardens)'
+                    }
+                ];
+
+                locContainer.innerHTML = locItems.map(l => {
+                    const active = selectedLocationStyle === l.id;
+                    return `
+                        <button type="button" onclick="selectBookingLocation('${l.id}')" class="choice-card ${active ? 'active' : ''} rounded-2xl p-4 text-left flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl ${active ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600'} flex items-center justify-center shrink-0">
+                                <i class="fas ${l.icon} text-sm"></i>
+                            </div>
+                            <div class="font-bold text-slate-900 text-sm">${l.title}</div>
+                        </button>
+                    `;
+                }).join('');
+            }
         }
 
         function selectBookingPackage(id) {
@@ -1469,13 +1474,10 @@
 
         function getLocationLabel(style = selectedLocationStyle) {
             const isKo = currentLang === 'KO';
-            const isMini = selectedPackageId === 'Mini';
             if (style === 'garden') {
-                return isMini
-                    ? (isKo ? '가든' : 'Garden')
-                    : (isKo ? '시티 & 가든' : 'City & Garden');
+                return isKo ? '가든 (피츠로이 or 칼튼 가든)' : 'Garden (Fitzroy or Carlton Gardens)';
             }
-            return isKo ? '시티' : (isMini ? 'City' : 'City Only');
+            return isKo ? '시티' : 'City';
         }
 
         function renderStep2Header() {
@@ -1484,10 +1486,16 @@
             if (!summaryEl || !depositEl) return;
             const pkg = getSelectedPackage();
             const isKo = currentLang === 'KO';
-            const locTxt = getLocationLabel();
-            summaryEl.textContent = isKo
-                ? `${pkg.koName} (${pkg.hours}시간 · $${pkg.price.toLocaleString()}) · ${locTxt}`
-                : `${pkg.enName} (${pkg.hours}h · $${pkg.price.toLocaleString()}) · ${locTxt}`;
+            if (pkg.id === 'Mini') {
+                const locTxt = getLocationLabel();
+                summaryEl.textContent = isKo
+                    ? `${pkg.koName} (${pkg.hours}시간 · $${pkg.price.toLocaleString()}) · ${locTxt}`
+                    : `${pkg.enName} (${pkg.hours}h · $${pkg.price.toLocaleString()}) · ${locTxt}`;
+            } else {
+                summaryEl.textContent = isKo
+                    ? `${pkg.koName} (${pkg.hours}시간 · $${pkg.price.toLocaleString()})`
+                    : `${pkg.enName} (${pkg.hours}h · $${pkg.price.toLocaleString()})`;
+            }
             depositEl.textContent = `$${(pkg.price / 2).toLocaleString()}`;
         }
 
@@ -1576,9 +1584,15 @@
             const pkg = getSelectedPackage();
             const { bufferHours, allowMorningGarden, eveningGardenStart } = bookingSettings;
 
-            lightNote.innerHTML = isKo
-                ? `<i class="fas fa-sun text-amber-500 mr-1.5"></i>한낮 강한 햇빛 구간(${fmtHour(9)} ~ ${fmtHour(eveningGardenStart - 1)})은 <strong>시티 전용</strong>이며, 가든 촬영은 ${allowMorningGarden ? `${fmtHour(8)} 및 ` : ''}${fmtHour(eveningGardenStart)} 이후로 진행됩니다.`
-                : `<i class="fas fa-sun text-amber-500 mr-1.5"></i>Midday slots (${fmtHour(9)} – ${fmtHour(eveningGardenStart - 1)}) are <strong>City Only</strong> due to harsh sun. Garden shoots run at ${allowMorningGarden ? `${fmtHour(8)} & ` : ''}${fmtHour(eveningGardenStart)} onwards.`;
+            if (pkg.id === 'Mini') {
+                lightNote.innerHTML = isKo
+                    ? `<i class="fas fa-sun text-amber-500 mr-1.5"></i>가든(피츠로이 · 칼튼 가든) 촬영은 ${allowMorningGarden ? `${fmtHour(8)} 및 ` : ''}${fmtHour(eveningGardenStart)} 이후 시간대에 진행됩니다.`
+                    : `<i class="fas fa-sun text-amber-500 mr-1.5"></i>Garden shoots (Fitzroy or Carlton Gardens) are available at ${allowMorningGarden ? `${fmtHour(8)} and ` : ''}${fmtHour(eveningGardenStart)} onwards.`;
+            } else {
+                lightNote.innerHTML = isKo
+                    ? `<i class="fas fa-sun text-amber-500 mr-1.5"></i>${fmtHour(9)} ~ ${fmtHour(eveningGardenStart - 1)} 시작 시간대는 한낮 강한 햇빛으로 인해 <strong>가든 촬영이 불가</strong>합니다.`
+                    : `<i class="fas fa-sun text-amber-500 mr-1.5"></i><strong>Garden shoots are not available</strong> for start times between ${fmtHour(9)} and ${fmtHour(eveningGardenStart - 1)} due to harsh midday sun.`;
+            }
 
             if (!selectedDateStr) {
                 heading.textContent = translations[currentLang]['slots-pick-date-first'];
@@ -1607,9 +1621,14 @@
 
             grid.innerHTML = displaySlots.map(s => {
                 const rangeTxt = fmtRange(s.start, s.end);
-                const badge = selectedLocationStyle === 'garden'
-                    ? `<span class="text-xs px-2 py-0.5 rounded bg-emerald-50 text-emerald-900 font-medium">${getLocationLabel('garden')}</span>`
-                    : `<span class="text-xs px-2 py-0.5 rounded bg-gray-100 text-slate-600 font-medium">${getLocationLabel('city')}</span>`;
+                let badge = '<span></span>';
+                if (pkg.id === 'Mini') {
+                    badge = selectedLocationStyle === 'garden'
+                        ? `<span class="text-xs px-2 py-0.5 rounded bg-emerald-50 text-emerald-900 font-medium">${isKo ? '가든' : 'Garden'}</span>`
+                        : `<span class="text-xs px-2 py-0.5 rounded bg-gray-100 text-slate-600 font-medium">${isKo ? '시티' : 'City'}</span>`;
+                } else if (!s.gardenOk) {
+                    badge = `<span class="text-xs px-2 py-0.5 rounded bg-amber-50 text-amber-900 font-medium">${isKo ? '가든 촬영 불가' : 'Garden Not Available'}</span>`;
+                }
 
                 if (s.status === 'available') {
                     return `
@@ -1734,7 +1753,7 @@
                         date: selectedDateStr,
                         startHour: selectedStartHour,
                         package: pkg.id,
-                        locationStyle: selectedLocationStyle,
+                        locationStyle: pkg.id === 'Mini' ? selectedLocationStyle : 'any',
                         firstName, lastName, email, phone,
                         notes: conceptNotes,
                         signature,
