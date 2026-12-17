@@ -74,6 +74,62 @@
             color: white;
             text-decoration: none !important;
         }
+        .date-btn.has-partial {
+            position: relative;
+        }
+        .date-btn.has-partial::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            width: 5px;
+            height: 5px;
+            border-radius: 9999px;
+            background-color: #f59e0b;
+        }
+        .date-btn.selected.has-partial::after {
+            background-color: #ffffff;
+        }
+        .choice-card {
+            border: 1.5px solid #e2e8f0;
+            background-color: #ffffff;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .choice-card:hover {
+            border-color: #64748b;
+        }
+        .choice-card.active {
+            border-color: #0f172a;
+            background-color: #f8fafc;
+            box-shadow: 0 0 0 1px #0f172a;
+        }
+        .slot-btn {
+            border: 1px solid #e2e8f0;
+            background-color: #f8fafc;
+            border-radius: 0.75rem;
+            padding: 0.75rem 0.875rem;
+            text-align: left;
+            transition: all 0.18s ease;
+            cursor: pointer;
+        }
+        .slot-btn:hover {
+            border-color: #0f172a;
+            background-color: #f1f5f9;
+        }
+        .slot-btn.selected {
+            border-color: #0f172a;
+            background-color: #0f172a;
+            color: #ffffff;
+        }
+        .slot-blocked {
+            border: 1px solid #f1f5f9;
+            background-color: #f8fafc;
+            border-radius: 0.75rem;
+            padding: 0.75rem 0.875rem;
+            text-align: left;
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
         /* Smooth Fade In */
         .fade-in {
             animation: fadeIn 0.4s ease-out forwards;
@@ -83,7 +139,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
     </style>
-    <link rel="stylesheet" href="tailwind.css?v=13">
+    <link rel="stylesheet" href="tailwind.css?v=14">
 </head>
 <body class="text-slate-800 flex flex-col min-h-screen bg-slate-50">
 
@@ -364,35 +420,16 @@
                         </div>
                         
                         <div class="space-y-6 flex-grow text-sm">
-                            <div>
-                                <h4 class="text-base font-semibold text-slate-900 mb-1 flex items-center gap-2">
-                                    <i class="fas fa-location-dot text-slate-400 text-sm"></i> <span data-i18n="det-loc-header">Base Location</span>
-                                </h4>
-                                <p class="text-gray-600 font-medium pl-6" data-i18n="det-loc-body">Maribyrnong (VIC 3032)</p>
-                            </div>
-                            
-                            <div class="bg-white border border-gray-200 p-4 rounded-xl shadow-xs">
-                                <h4 class="text-sm font-bold text-slate-900 mb-2 border-b border-gray-100 pb-2" data-i18n="det-travel-policy-header">Travel Policy</h4>
-                                <ul class="space-y-2 text-sm text-gray-600">
-                                    <li class="flex items-start gap-2">
-                                        <i class="fas fa-check-circle text-green-500 mt-0.5"></i>
-                                        <span data-i18n="det-travel-li1"><strong>City (Melbourne CBD):</strong> Based on one way travel time from Maribyrnong. No travel fee for locations within a 1 hour public transport commute.</span>
+                            <div class="bg-white border border-gray-200 p-5 rounded-xl shadow-xs">
+                                <h4 class="text-sm font-bold text-slate-900 mb-3 border-b border-gray-100 pb-2" data-i18n="det-travel-policy-header">Travel Fee</h4>
+                                <ul class="space-y-3 text-sm text-gray-600 leading-relaxed">
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fas fa-check-circle text-green-500 mt-1 flex-shrink-0"></i>
+                                        <span data-i18n="det-travel-li1"><strong>No Travel Fee:</strong> Melbourne CBD (City), Carlton Gardens, Fitzroy Gardens, and Royal Botanic Gardens.</span>
                                     </li>
-                                    <li class="flex items-start gap-2">
-                                        <i class="fas fa-check-circle text-green-500 mt-0.5"></i>
-                                        <span data-i18n="det-travel-li1b"><strong>Other locations:</strong> The travel fee is based on the round trip travel time, calculated as twice the one way public transport time from Maribyrnong to the shoot location on Google Maps.</span>
-                                    </li>
-                                    <li class="flex items-start gap-2">
-                                        <i class="fas fa-exclamation-triangle text-amber-500 mt-0.5"></i>
-                                        <span data-i18n="det-travel-li2"><strong>Travel Fee:</strong> No fee for travel within 1 hour. $50 for each additional hour, or part of an hour, beyond the first hour (e.g., 40 min one way = 1 hr 20 min round trip = $50, 1 hr 35 min one way = 3 hr 10 min round trip = $150).</span>
-                                    </li>
-                                    <li class="flex items-start gap-2">
-                                        <i class="fas fa-info-circle text-blue-400 mt-0.5"></i>
-                                        <span data-i18n="det-travel-li4">The travel fee will be confirmed before booking.</span>
-                                    </li>
-                                    <li class="flex items-start gap-2">
-                                        <i class="fas fa-info-circle text-blue-400 mt-0.5"></i>
-                                        <span data-i18n="det-travel-li3">For locations not accessible by public transport, Uber fares will be charged separately in addition to the travel fee.</span>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fas fa-info-circle text-blue-400 mt-1 flex-shrink-0"></i>
+                                        <span data-i18n="det-travel-li2"><strong>Other Locations:</strong> A travel fee may apply depending on the location. Please enquire separately before or when booking.</span>
                                     </li>
                                 </ul>
                             </div>
@@ -419,7 +456,7 @@
                                 <span data-i18n="faq-q2">When is my booking confirmed?</span>
                                 <i class="fas fa-chevron-down text-slate-400 text-xs transition-transform group-open:rotate-180"></i>
                             </summary>
-                            <p class="px-5 pb-5 text-sm text-gray-600 leading-relaxed" data-i18n="faq-a2">Your date is secured only once the 50% deposit is confirmed. Submitting the booking form alone does not hold the date — if another client's deposit clears first, the date may no longer be available.</p>
+                            <p class="px-5 pb-5 text-sm text-gray-600 leading-relaxed" data-i18n="faq-a2">When you submit a booking request, your selected date and time are temporarily held for 12 hours. Your booking is officially confirmed once your 50% deposit is received within that window; unpaid holds are automatically released.</p>
                         </details>
                         <details class="group bg-white border border-gray-200 rounded-xl shadow-sm">
                             <summary class="flex justify-between items-center cursor-pointer p-5 font-semibold text-slate-900 text-sm list-none">
@@ -486,71 +523,143 @@
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center mb-10">
                     <h2 class="text-3xl font-bold mb-4" data-i18n="book-title">Book Your Session</h2>
-                    <p class="text-slate-400 text-sm max-w-xl mx-auto" data-i18n="book-subtitle">Please select an available date below to proceed with your booking details.</p>
+                    <p class="text-slate-400 text-sm max-w-xl mx-auto" data-i18n="book-subtitle">Choose your package and location style first to view exact available start times.</p>
                 </div>
 
                 <div class="bg-white rounded-3xl p-6 md:p-10 text-slate-800 shadow-2xl relative">
                     <div class="w-full h-1.5 bg-slate-100 rounded-full mb-8 overflow-hidden">
-                        <div id="progress-bar" class="h-full bg-slate-400 transition-all duration-500 w-1/3 rounded-full"></div>
+                        <div id="progress-bar" class="h-full bg-slate-900 transition-all duration-500 w-1/4 rounded-full"></div>
                     </div>
 
-                    <!-- STEP 1: CUSTOM CALENDAR -->
-                    <div id="step-1-calendar" class="fade-in block">
-                        <div class="mb-8 p-5 bg-amber-50 border-l-4 border-amber-500 rounded-r-2xl text-xs text-amber-950 leading-relaxed shadow-xs">
-                            <p class="font-bold text-amber-900 mb-1.5 flex items-center gap-1.5 text-sm">
-                                <i class="fas fa-exclamation-circle text-amber-600"></i> <span data-i18n="notice-header">IMPORTANT BOOKING NOTICE:</span>
+                    <!-- STEP 1: PACKAGE & LOCATION STYLE -->
+                    <div id="step-1-package" class="fade-in block space-y-8">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-1" data-i18n="step1-pkg-title">1. Choose Your Package</h3>
+                            <p class="text-xs text-slate-500 mb-5" data-i18n="step1-pkg-desc">Select your session length first so we can show exact available start times. (Pre-wedding, registry wedding & couple shoots only.)</p>
+                            <div id="booking-package-cards" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+                        </div>
+
+                        <div class="pt-6 border-t border-gray-100">
+                            <h3 class="text-lg font-bold text-slate-900 mb-4" data-i18n="step1-loc-title">2. Choose Location</h3>
+                            <div id="booking-location-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                        </div>
+
+                        <div class="pt-2 flex justify-end">
+                            <button type="button" onclick="goToStep(2)" class="w-full sm:w-auto bg-slate-900 text-white font-semibold px-8 py-3.5 rounded-xl hover:bg-slate-800 transition-colors shadow-md text-sm" data-i18n="btn-next-date">
+                                Choose Date &amp; Time →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2: DATE & HOURLY TIME SLOTS -->
+                    <div id="step-2-calendar" class="fade-in hidden">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-gray-100">
+                            <div class="flex items-center gap-3">
+                                <button type="button" onclick="goToStep(1)" class="p-2 hover:bg-gray-100 rounded-full transition-colors" aria-label="Back to package selection">
+                                    <i class="fas fa-arrow-left text-slate-700"></i>
+                                </button>
+                                <div>
+                                    <h3 class="text-xl font-bold text-slate-900" data-i18n="cal-select-date">2. Choose a Date &amp; Start Time</h3>
+                                    <p id="step2-selection-summary" class="text-xs text-slate-500 font-medium mt-0.5"></p>
+                                </div>
+                            </div>
+                            <div class="text-xs bg-slate-50 border border-gray-200 rounded-lg px-3 py-2 text-slate-600">
+                                <span data-i18n="step2-deposit-label">50% Deposit:</span>
+                                <strong id="step2-deposit-amount" class="text-slate-900 ml-1">$0</strong>
+                            </div>
+                        </div>
+
+                        <div class="mb-6 p-4 bg-amber-50 border-l-4 border-amber-500 rounded-r-2xl text-xs text-amber-950 leading-relaxed">
+                            <p class="font-bold text-amber-900 mb-1 flex items-center gap-1.5 text-xs">
+                                <i class="fas fa-clock text-amber-600"></i> <span data-i18n="notice-header">12-HOUR TEMPORARY HOLD:</span>
                             </p>
                             <p data-i18n="notice-p1">
-                                Please be aware that your requested date will not be secured until the deposit is confirmed. If another client books the same date before your payment is completed, your preferred date may no longer be available.
+                                Submitting your booking holds your selected date and time exclusively for 12 hours while you send the 50% deposit. If the deposit is not confirmed within 12 hours, the slot is released automatically.
                             </p>
                         </div>
 
-                        <div class="flex justify-between items-center mb-6">
-                            <h3 class="text-xl font-bold text-slate-900" data-i18n="cal-select-date">1. Choose an Available Date</h3>
-                            <div class="flex gap-4 items-center">
-                                <button type="button" id="prev-month-btn" onclick="changeMonth(-1)" class="p-2 hover:bg-gray-100 rounded-full transition-colors disabled:opacity-30 disabled:cursor-not-allowed" aria-label="Previous month">
-                                    <i class="fas fa-chevron-left text-slate-600"></i>
-                                </button>
-                                <span id="current-month-display" class="font-bold text-slate-800 min-w-[130px] text-center">Month Year</span>
-                                <button type="button" id="next-month-btn" onclick="changeMonth(1)" aria-label="Next month" class="p-2 hover:bg-gray-100 rounded-full transition-colors disabled:opacity-30 disabled:cursor-not-allowed">
-                                    <i class="fas fa-chevron-right text-slate-600"></i>
-                                </button>
-                            </div>
-                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                            <!-- Calendar Column -->
+                            <div class="md:col-span-6">
+                                <div class="flex justify-between items-center mb-4">
+                                    <button type="button" id="prev-month-btn" onclick="changeMonth(-1)" class="p-2 hover:bg-gray-100 rounded-full transition-colors disabled:opacity-30 disabled:cursor-not-allowed" aria-label="Previous month">
+                                        <i class="fas fa-chevron-left text-slate-600"></i>
+                                    </button>
+                                    <span id="current-month-display" class="font-bold text-slate-800 text-center">Month Year</span>
+                                    <button type="button" id="next-month-btn" onclick="changeMonth(1)" aria-label="Next month" class="p-2 hover:bg-gray-100 rounded-full transition-colors disabled:opacity-30 disabled:cursor-not-allowed">
+                                        <i class="fas fa-chevron-right text-slate-600"></i>
+                                    </button>
+                                </div>
 
-                        <div id="calendar-weekdays" class="calendar-grid mb-2 text-center text-xs font-bold text-slate-400 uppercase tracking-wider">
-                            <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
-                        </div>
-                        <div id="calendar-days" class="calendar-grid transition-opacity"></div>
-                        <p id="calendar-loading" class="hidden mt-4 text-sm text-slate-500 text-center" data-i18n="cal-loading">Loading available dates…</p>
-                        <div id="calendar-load-failed" class="hidden mt-4 p-4 bg-red-50 border border-red-200 text-red-700 text-sm rounded-xl leading-relaxed" data-i18n="cal-load-failed">We couldn't load the available dates. Please refresh the page in a moment. If this keeps happening, please contact us at dearmoment88@gmail.com.</div>
+                                <div id="calendar-weekdays" class="calendar-grid mb-2 text-center text-xs font-bold text-slate-400 uppercase tracking-wider">
+                                    <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                                </div>
+                                <div id="calendar-days" class="calendar-grid transition-opacity"></div>
+                                <p id="calendar-loading" class="hidden mt-4 text-sm text-slate-500 text-center" data-i18n="cal-loading">Loading available dates…</p>
+                                <div id="calendar-load-failed" class="hidden mt-4 p-4 bg-red-50 border border-red-200 text-red-700 text-sm rounded-xl leading-relaxed" data-i18n="cal-load-failed">We couldn't load the available dates. Please refresh the page in a moment. If this keeps happening, please contact us at dearmoment88@gmail.com.</div>
 
-                        <div class="mt-6 flex flex-wrap items-center gap-4 text-xs text-slate-500 border-t border-gray-100 pt-4">
-                            <div class="flex items-center gap-1.5">
-                                <div class="w-3.5 h-3.5 bg-gray-100 rounded"></div>
-                                <span data-i18n="cal-avail">Available Days</span>
+                                <div class="mt-5 flex flex-wrap items-center gap-4 text-xs text-slate-500 border-t border-gray-100 pt-4">
+                                    <div class="flex items-center gap-1.5">
+                                        <div class="w-3 h-3 bg-slate-50 border border-gray-200 rounded"></div>
+                                        <span data-i18n="cal-avail">Available</span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5">
+                                        <div class="w-2.5 h-2.5 bg-amber-500 rounded-full"></div>
+                                        <span data-i18n="cal-partial">Some Slots Booked</span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5">
+                                        <div class="w-3 h-3 bg-red-100 border border-red-200 rounded"></div>
+                                        <span class="text-red-500 font-semibold" data-i18n="cal-blocked">Unavailable</span>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="flex items-center gap-1.5">
-                                <div class="w-3.5 h-3.5 bg-red-100 border border-red-200 rounded"></div>
-                                <span class="text-red-500 font-semibold" data-i18n="cal-blocked">Fully Booked / Unavailable</span>
+
+                            <!-- Time Slots Column -->
+                            <div class="md:col-span-6 flex flex-col">
+                                <div class="mb-3">
+                                    <h4 id="slots-date-heading" class="text-base font-bold text-slate-900" data-i18n="slots-pick-date-first">Select a date on the calendar</h4>
+                                    <p id="slots-sub-info" class="text-xs text-slate-500 mt-0.5"></p>
+                                </div>
+                                <div id="time-slots-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                                <div id="slots-lighting-note" class="mt-4 p-3.5 bg-slate-50 border border-gray-200 rounded-xl text-xs text-slate-600 leading-relaxed"></div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- STEP 2: FORM -->
-                    <div id="step-2-form" class="fade-in hidden">
+                    <!-- STEP 3: CUSTOMER DETAILS & TERMS -->
+                    <div id="step-3-form" class="fade-in hidden">
                         <div class="flex items-center gap-4 mb-6 pb-4 border-b border-gray-100">
-                            <button type="button" onclick="goToStep(1)" class="p-2 hover:bg-gray-100 rounded-full transition-colors">
+                            <button type="button" onclick="goToStep(2)" class="p-2 hover:bg-gray-100 rounded-full transition-colors" aria-label="Back to date and time">
                                 <i class="fas fa-arrow-left text-slate-700"></i>
                             </button>
                             <div>
-                                <h3 class="text-xl font-bold text-slate-900" data-i18n="form-main-header">2. Customer Details & Service Terms</h3>
-                                <p class="text-xs text-slate-500 font-medium"><span data-i18n="form-selected-date">Selected Date:</span> <span id="display-selected-date" class="text-slate-900 font-bold"></span></p>
+                                <h3 class="text-xl font-bold text-slate-900" data-i18n="form-main-header">3. Customer Details &amp; Service Terms</h3>
+                                <p class="text-xs text-slate-500 font-medium"><span data-i18n="form-selected-date">Selected Session:</span> <span id="display-selected-summary" class="text-slate-900 font-bold"></span></p>
+                            </div>
+                        </div>
+
+                        <!-- Live Summary Box -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 border border-gray-200 rounded-2xl p-4 mb-6 text-xs">
+                            <div>
+                                <div class="text-slate-500" data-i18n="sum-pkg">Package</div>
+                                <div id="sum-pkg-val" class="font-bold text-slate-900 mt-0.5"></div>
+                            </div>
+                            <div>
+                                <div class="text-slate-500" data-i18n="sum-date">Date</div>
+                                <div id="sum-date-val" class="font-bold text-slate-900 mt-0.5"></div>
+                            </div>
+                            <div>
+                                <div class="text-slate-500" data-i18n="sum-time">Session Time</div>
+                                <div id="sum-time-val" class="font-bold text-slate-900 mt-0.5"></div>
+                            </div>
+                            <div>
+                                <div class="text-slate-500" data-i18n="sum-deposit">50% Deposit / Total</div>
+                                <div id="sum-price-val" class="font-bold text-slate-900 mt-0.5"></div>
                             </div>
                         </div>
 
                         <form id="bookingForm" onsubmit="handleFormSubmit(event)" class="space-y-5">
-                            <!-- Honeypot: hidden from humans, bots auto-fill it and get flagged as spam -->
+                            <!-- Honeypot -->
                             <input type="checkbox" id="botcheck" name="botcheck" tabindex="-1" autocomplete="off" style="display:none;">
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                                 <div>
@@ -575,46 +684,21 @@
                             </div>
 
                             <div>
-                                <label class="block text-xs font-bold text-slate-600 mb-1 uppercase tracking-wide" data-i18n="lbl-time">Preferred Time *</label>
-                                <select id="time-select" required class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-slate-900 focus:border-slate-900 outline-none transition-all text-sm bg-white">
-                                    <option value="" disabled selected data-i18n="opt-choose-time">Choose a time</option>
-                                    <option value="9:00 AM – 12:00 PM" data-i18n="opt-time-1">9:00 AM – 12:00 PM</option>
-                                    <option value="4:00 PM – 7:00 PM" data-i18n="opt-time-2">4:00 PM – 7:00 PM</option>
-                                </select>
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-bold text-slate-600 mb-1 uppercase tracking-wide" data-i18n="lbl-start-time">Preferred Start Time *</label>
-                                <input type="text" id="start-time" required class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-slate-900 focus:border-slate-900 outline-none transition-all text-sm">
-                                <p class="text-xs text-slate-500 mt-1" data-i18n="time-note">Please choose a start time within your selected time window. It will be confirmed after booking.</p>
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-bold text-slate-600 mb-1 uppercase tracking-wide" data-i18n="lbl-pkg">Selected Package *</label>
-                                <select id="package-select" required onchange="updateDynamicDepositEstimate()" class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-slate-900 focus:border-slate-900 outline-none transition-all text-sm bg-white">
-                                    <option value="" disabled selected data-i18n="opt-choose-pkg">Choose a package</option>
-                                    <option value="Mini">Mini – 1 Hour ($450)</option>
-                                    <option value="Moment">Moment – 2 Hours ($750)</option>
-                                    <option value="Story">Story – 3 Hours ($1,200)</option>
-                                </select>
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-bold text-slate-600 mb-1 uppercase tracking-wide" data-i18n="lbl-notes">Shoot Type & Location *</label>
+                                <label class="block text-xs font-bold text-slate-600 mb-1 uppercase tracking-wide" data-i18n="lbl-notes">Shoot Type &amp; Preferred Location *</label>
                                 <textarea id="concept-notes" rows="3" required class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-slate-900 focus:border-slate-900 outline-none transition-all text-sm resize-none"></textarea>
                             </div>
 
                             <div class="bg-slate-50 p-5 rounded-2xl border border-gray-200 space-y-4">
                                 <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-                                    <i class="fas fa-file-signature text-slate-600"></i> <span data-i18n="sig-header">Terms & Consent Agreement</span>
+                                    <i class="fas fa-file-signature text-slate-600"></i> <span data-i18n="sig-header">Terms &amp; Consent Agreement</span>
                                 </h4>
                                 <div class="bg-white p-4 rounded-xl border border-gray-200">
                                     <p class="text-xs font-bold text-slate-900 mb-2"><span data-i18n="terms-sum-title">Key Terms</span> <span class="font-normal text-slate-400">(<span data-i18n="terms-version-label">Version</span> <span class="terms-version"></span>)</span></p>
                                     <ul id="terms-summary" class="list-disc pl-4 space-y-1.5 text-xs text-slate-600 leading-relaxed">
-                                        <li data-i18n="terms-sum-li1"><strong>Deposit:</strong> A 50% deposit is required. Your date is secured only once the deposit is confirmed.</li>
+                                        <li data-i18n="terms-sum-li1"><strong>Hold &amp; Deposit:</strong> Your selected time is held for 12 hours upon submission and confirmed once your 50% deposit is received. Unpaid holds release automatically.</li>
                                         <li data-i18n="terms-sum-li2"><strong>Refunds:</strong> Cancel within 3 days of booking for a full deposit refund; after that, the deposit is non-refundable. If your shoot is less than a week away, no refund is available even within those 3 days. (e.g., booked on 1 Oct → cancel by 4 Oct for a refund.)</li>
                                         <li data-i18n="terms-sum-li3"><strong>Rescheduling:</strong> One free reschedule (subject to availability); further changes incur an additional fee. If heavy rain or extreme weather makes shooting impossible, you can reschedule free of charge.</li>
-                                        <li data-i18n="terms-sum-li4"><strong>Travel:</strong> Free within a 1-hour one-way public transport trip from Maribyrnong; $50 for each additional hour or part of an hour, plus Uber fares where public transport is not available.</li>
+                                        <li data-i18n="terms-sum-li4"><strong>Travel Fee:</strong> No travel fee for Melbourne CBD (City), Carlton Gardens, Fitzroy Gardens, and Royal Botanic Gardens. A travel fee may apply for other locations — please enquire separately.</li>
                                         <li data-i18n="terms-sum-li5"><strong>Delivery:</strong> Edited photos are delivered via an online gallery within up to 1 month after you select your images. The original gallery is deleted after 2 weeks and the edited gallery after 1 week. Deleted files cannot be recovered.</li>
                                     </ul>
                                     <p class="text-xs text-slate-500 mt-3"><span data-i18n="terms-full-pre">Full policies:</span> <a href="javascript:void(0)" onclick="showPage('details')" class="underline font-semibold text-slate-900" data-i18n="nav-details">Details</a></p>
@@ -633,28 +717,39 @@
 
                             <div class="pt-4">
                                 <button type="submit" id="submit-btn" class="w-full bg-slate-900 text-white font-semibold py-3.5 rounded-xl hover:bg-slate-800 transition-colors shadow-md flex items-center justify-center" data-i18n="btn-confirm-booking">
-                                    Confirm Details & Show Deposit Account
+                                    Hold Slot for 12 Hours &amp; Show Deposit Account
                                 </button>
                             </div>
                         </form>
                     </div>
 
-                    <!-- STEP 3: DEPOSIT DISPLAY -->
-                    <div id="step-3-deposit" class="fade-in hidden text-center py-6">
-                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-5">
-                            <i class="fas fa-check-circle text-3xl text-green-600"></i>
+                    <!-- STEP 4: 12-HOUR HOLD & DEPOSIT DISPLAY -->
+                    <div id="step-4-deposit" class="fade-in hidden text-center py-6">
+                        <div class="w-16 h-16 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-5">
+                            <i class="fas fa-check-circle text-3xl text-emerald-600"></i>
                         </div>
-                        <h3 class="text-2xl font-bold text-slate-900 mb-2"><span data-i18n="end-locked-in">Details Locked In,</span> <span id="display-fname"></span>!</h3>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-2"><span data-i18n="end-locked-in">Slot Held for 12 Hours,</span> <span id="display-fname"></span>!</h3>
                         <p class="text-slate-600 text-sm mb-4 max-w-md mx-auto">
-                            <span data-i18n="end-msg1">To complete and secure your reservation on</span> <span id="final-date" class="font-bold text-slate-800"></span>, <span data-i18n="end-msg2">please send a 50% deposit using the payment details below.</span>
+                            <span data-i18n="end-msg1">Your session on</span> <span id="final-date" class="font-bold text-slate-800"></span> (<span id="final-time" class="font-bold text-slate-800"></span>) <span data-i18n="end-msg2">is temporarily held. Please send the 50% deposit below to confirm your booking.</span>
                         </p>
 
                         <div class="max-w-md mx-auto bg-amber-50 border border-amber-200 text-amber-900 text-xs rounded-xl p-3.5 mb-6 leading-relaxed flex items-start gap-2.5 text-left">
-                            <i class="fas fa-exclamation-circle text-sm mt-0.5 shrink-0 text-amber-500"></i>
-                            <p data-i18n="end-deposit-notice">Please be aware that your requested date will not be secured until the deposit is confirmed. If another client books the same date before your payment is completed, your preferred date may no longer be available.</p>
+                            <i class="fas fa-clock text-sm mt-0.5 shrink-0 text-amber-500"></i>
+                            <p id="end-hold-deadline-msg" data-i18n="end-deposit-notice">Your slot is exclusively held for 12 hours. Payment details and your Booking Reference have also been emailed to you. If the deposit is not confirmed within 12 hours, the hold releases automatically.</p>
                         </div>
-                        
-                        <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 max-w-sm mx-auto text-left mb-6 shadow-sm">
+
+                        <!-- Booking Reference Highlight Card -->
+                        <div class="bg-slate-900 text-white rounded-2xl p-5 max-w-sm mx-auto text-left mb-5 shadow-sm">
+                            <div class="text-xs text-slate-400 uppercase tracking-wider mb-1" data-i18n="end-ref-title">Transfer Reference (Please Enter in Bank App)</div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span id="display-booking-ref" class="text-xl font-bold tracking-wider">DM-0000-01</span>
+                                <button type="button" onclick="copyText(document.getElementById('display-booking-ref').textContent, this)" class="px-3 py-1.5 rounded-lg bg-white text-slate-900 text-xs font-semibold hover:bg-gray-100 transition-colors flex items-center gap-1.5">
+                                    <i class="far fa-copy"></i> <span data-i18n="btn-copy">Copy</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 max-w-sm mx-auto text-left mb-5 shadow-sm">
                             <h4 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4 border-b border-gray-200 pb-2 flex justify-between items-center">
                                 <span data-i18n="end-bank-title">PayID Transfer (AUS)</span>
                                 <i class="fas fa-university text-slate-400"></i>
@@ -682,7 +777,7 @@
                             </div>
                         </div>
 
-                        <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 max-w-sm mx-auto text-left mb-6 shadow-sm">
+                        <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 max-w-sm mx-auto text-left mb-5 shadow-sm">
                             <h4 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4 border-b border-gray-200 pb-2 flex justify-between items-center">
                                 <span data-i18n="end-kr-bank-title">Korean Bank Transfer</span>
                                 <i class="fas fa-university text-slate-400"></i>
@@ -707,13 +802,12 @@
 
                         <div class="max-w-sm mx-auto mb-6">
                             <a id="email-self-btn" href="#" class="flex items-center justify-center gap-2 w-full bg-slate-900 text-white text-sm font-semibold py-3 rounded-xl hover:bg-slate-800 transition-colors shadow-sm"><i class="far fa-envelope"></i> <span data-i18n="end-email-self">Email these payment details to myself</span></a>
-                            <p class="text-xs text-slate-400 mt-2" data-i18n="end-email-self-hint">Opens your email app with everything filled in — just press send.</p>
+                            <p class="text-xs text-slate-400 mt-2" data-i18n="end-email-self-hint">We already sent a copy to your email — use this if you'd like an extra backup.</p>
                         </div>
 
                         <div class="text-xs text-slate-500 max-w-sm mx-auto space-y-2 mb-8 leading-relaxed">
-                            <p data-i18n="end-desc-notice">⚠️ Please specify your <strong>First & Last Name</strong> as the transfer description reference.</p>
-                            <p data-i18n="end-desc-confirm">Once you make the transfer, Yohan will confirm upon validation of bank deposits.</p>
-                            <p class="font-semibold text-slate-600" data-i18n="end-screenshot-notice">📸 This page will not be shown again — please take a screenshot of the payment details above before leaving.</p>
+                            <p data-i18n="end-desc-notice">⚠️ Please enter your <strong>Booking Reference</strong> above as the transfer description reference.</p>
+                            <p data-i18n="end-desc-confirm">Once Yohan confirms your deposit, you will receive an official booking confirmation email.</p>
                             <p class="font-semibold text-slate-600" data-i18n="end-scam-notice">🔒 We will never ask you to send money to a different account after booking. If you receive a message saying our bank details have changed, please check with us before paying.</p>
                         </div>
 
@@ -789,18 +883,15 @@
                 "det-cancel-li1": "Cancel within 3 days of booking for a full deposit refund; after that, the deposit is non-refundable. If your shoot is less than a week away, no refund is available even within those 3 days. (e.g., booked on 1 Oct → cancel by 4 Oct for a refund.)",
                 "det-cancel-li2": "Rescheduling is allowed once at no additional cost, provided the requested new date does not conflict with the photographer's existing schedule. Any further rescheduling after the first change will incur an additional fee.",
                 "det-cancel-li3": "Shoots will proceed as scheduled in light rain. In the event of heavy rain, natural disasters, or extreme weather conditions that make shooting impossible, the shoot can be rescheduled free of charge.",
-                "det-travel-title": "Travel", "det-loc-header": "Base Location", "det-loc-body": "Maribyrnong (VIC 3032)", "det-travel-policy-header": "Travel Policy",
-                "det-travel-li1": "<strong>City (Melbourne CBD):</strong> Based on one way travel time from Maribyrnong. No travel fee for locations within a 1 hour public transport commute.",
-                "det-travel-li1b": "<strong>Other locations:</strong> The travel fee is based on the round trip travel time, calculated as twice the one way public transport time from Maribyrnong to the shoot location on Google Maps.",
-                "det-travel-li2": "<strong>Travel Fee:</strong> No fee for travel within 1 hour. $50 for each additional hour, or part of an hour, beyond the first hour (e.g., 40 min one way = 1 hr 20 min round trip = $50, 1 hr 35 min one way = 3 hr 10 min round trip = $150).",
-                "det-travel-li4": "The travel fee will be confirmed before booking.",
-                "det-travel-li3": "For locations not accessible by public transport, Uber fares will be charged separately in addition to the travel fee.",
+                "det-travel-title": "Travel", "det-travel-policy-header": "Travel Fee",
+                "det-travel-li1": "<strong>No Travel Fee:</strong> Melbourne CBD (City), Carlton Gardens, Fitzroy Gardens, and Royal Botanic Gardens.",
+                "det-travel-li2": "<strong>Other Locations:</strong> A travel fee may apply depending on the location. Please enquire separately before or when booking.",
                 "contact-title": "Still have questions?", "contact-desc": "Ask about locations, travel or anything else — I'm happy to help.", "contact-ig": "Instagram DM", "contact-email": "Email", "contact-phone": "Call / Text",
                 "faq-title": "Frequently Asked Questions", "faq-subtitle": "Quick answers to the questions we hear most often.",
                 "faq-q1": "How far in advance do I need to book?",
                 "faq-a1": "Any date that is open on the booking calendar can be booked, up to the day before your shoot (same-day bookings are not available). Popular dates, especially weekends, fill up quickly, so booking early is recommended.",
                 "faq-q2": "When is my booking confirmed?",
-                "faq-a2": "Your date is secured only once the 50% deposit is confirmed. Submitting the booking form alone does not hold the date — if another client's deposit clears first, the date may no longer be available.",
+                "faq-a2": "When you submit a booking request, your selected date and time are temporarily held for 12 hours. Your booking is officially confirmed once your 50% deposit is received within that window; unpaid holds are automatically released.",
                 "faq-q3": "When will I receive my photos?",
                 "faq-a3": "Edited photos are delivered via an online gallery within up to 1 month after you select the images for editing. The original gallery is deleted after 2 weeks and the edited gallery after 1 week. Deleted files cannot be recovered, so please download them in advance.",
                 "faq-q4": "What if it rains on the day?",
@@ -809,36 +900,38 @@
                 "faq-a5": "Cancel within 3 days of booking for a full deposit refund; after that, the deposit is non-refundable. If your shoot is less than a week away, no refund is available even within those 3 days. (e.g., booked on 1 Oct → cancel by 4 Oct for a refund.) Rescheduling is free once (subject to availability), and further changes incur an additional fee.",
                 "faq-q6": "Can you slim my face or body in retouching?",
                 "faq-a6": "No. Retouching covers color grading, brightness and skin blemishes only — not structural alterations such as body slimming or facial reshaping, or artificial edits such as smoothing clothing wrinkles or changing hair, to preserve your authentic self.",
-                "book-title": "Book Your Session", "book-subtitle": "Please select an available date below to proceed with your booking details.",
-                "notice-header": "IMPORTANT BOOKING NOTICE:", 
-                "notice-p1": "Please be aware that your requested date will not be secured until the deposit is confirmed. If another client books the same date before your payment is completed, your preferred date may no longer be available.",
-                "cal-select-date": "1. Choose an Available Date", "cal-avail": "Available Days", "cal-blocked": "Fully Booked / Unavailable",
+                "book-title": "Book Your Session", "book-subtitle": "Choose your package and location first to view exact available start times.",
+                "step1-pkg-title": "1. Choose Your Package",
+                "step1-pkg-desc": "Select your session length first so we can show exact available start times. (Pre-wedding, registry wedding & couple shoots only.)",
+                "step1-loc-title": "2. Choose Location",
+                "btn-next-date": "Choose Date & Time →",
+                "step2-deposit-label": "50% Deposit:",
+                "notice-header": "12-HOUR TEMPORARY HOLD:",
+                "notice-p1": "Submitting your booking holds your selected date and time exclusively for 12 hours while you send the 50% deposit. If the deposit is not confirmed within 12 hours, the slot is released automatically.",
+                "cal-select-date": "2. Choose a Date & Start Time", "cal-avail": "Available", "cal-partial": "Some Slots Booked", "cal-blocked": "Unavailable",
                 "cal-loading": "Loading available dates…",
                 "cal-load-failed": "We couldn't load the available dates. Please refresh the page in a moment. If this keeps happening, please contact us at dearmoment88@gmail.com.",
-                "form-main-header": "2. Customer Details & Service Terms", "form-selected-date": "Selected Date:",
-                "lbl-fname": "First Name *", "lbl-lname": "Last Name *", "lbl-email": "Email Address *", "lbl-phone": "Phone Number *", "lbl-time": "Preferred Time *", "opt-choose-time": "Choose a time",
-                "opt-time-1": "9:00 AM – 12:00 PM", "opt-time-2": "4:00 PM – 7:00 PM",
-                
-                
-                "lbl-start-time": "Preferred Start Time *", "ph-start-time": "e.g. 10:30 AM",
-                "time-note": "Please choose a start time within your selected time window. It will be confirmed after booking.",
-                "lbl-pkg": "Selected Package *", "opt-choose-pkg": "Choose a package",
-                "lbl-notes": "Shoot Type & Location *", "sig-header": "Terms & Consent Agreement", "sig-agree": "I have read and agree to the Key Terms above and all policies in the Details section of this website.",
+                "slots-pick-date-first": "Select a date on the calendar",
+                "form-main-header": "3. Customer Details & Service Terms", "form-selected-date": "Selected Session:",
+                "sum-pkg": "Package", "sum-date": "Date", "sum-time": "Session Time", "sum-deposit": "50% Deposit / Total",
+                "lbl-fname": "First Name *", "lbl-lname": "Last Name *", "lbl-email": "Email Address *", "lbl-phone": "Phone Number *",
+                "lbl-notes": "Shoot Type & Preferred Location *", "sig-header": "Terms & Consent Agreement", "sig-agree": "I have read and agree to the Key Terms above and all policies in the Details section of this website.",
                 "terms-sum-title": "Key Terms",
                 "terms-version-label": "Version", "terms-full-pre": "Full policies:",
-                "terms-sum-li1": "<strong>Deposit:</strong> A 50% deposit is required. Your date is secured only once the deposit is confirmed.",
+                "terms-sum-li1": "<strong>Hold &amp; Deposit:</strong> Your selected time is held for 12 hours upon submission and confirmed once your 50% deposit is received. Unpaid holds release automatically.",
                 "terms-sum-li2": "<strong>Refunds:</strong> Cancel within 3 days of booking for a full deposit refund; after that, the deposit is non-refundable. If your shoot is less than a week away, no refund is available even within those 3 days. (e.g., booked on 1 Oct → cancel by 4 Oct for a refund.)",
                 "terms-sum-li3": "<strong>Rescheduling:</strong> One free reschedule (subject to availability); further changes incur an additional fee. If heavy rain or extreme weather makes shooting impossible, you can reschedule free of charge.",
-                "terms-sum-li4": "<strong>Travel:</strong> Free within a 1-hour one-way public transport trip from Maribyrnong; $50 for each additional hour or part of an hour, plus Uber fares where public transport is not available.",
-                "terms-sum-li5": "<strong>Delivery:</strong> Edited photos are delivered via an online gallery within up to 1 month after you select your images. The original gallery is deleted after 2 weeks and the edited gallery after 1 week. Deleted files cannot be recovered.",  "sig-label": "Digital Signature (Type your full legal name to agree) *", "btn-confirm-booking": "Confirm Details & Show Deposit Account",
-                "end-locked-in": "Details Locked In,", "end-msg1": "To complete and secure your reservation on", "end-msg2": "please send a 50% deposit using the payment details below.",
-                "end-deposit-notice": "Please be aware that your requested date will not be secured until the deposit is confirmed. If another client books the same date before your payment is completed, your preferred date may no longer be available.",
+                "terms-sum-li4": "<strong>Travel Fee:</strong> No travel fee for Melbourne CBD (City), Carlton Gardens, Fitzroy Gardens, and Royal Botanic Gardens. A travel fee may apply for other locations — please enquire separately.",
+                "terms-sum-li5": "<strong>Delivery:</strong> Edited photos are delivered via an online gallery within up to 1 month after you select your images. The original gallery is deleted after 2 weeks and the edited gallery after 1 week. Deleted files cannot be recovered.",
+                "sig-label": "Digital Signature (Type your full legal name to agree) *", "btn-confirm-booking": "Hold Slot for 12 Hours & Show Deposit Account",
+                "end-locked-in": "Slot Held for 12 Hours,", "end-msg1": "Your session on", "end-msg2": "is temporarily held. Please send the 50% deposit below to confirm your booking.",
+                "end-deposit-notice": "Your slot is exclusively held for 12 hours. Payment details and your Booking Reference have also been emailed to you. If the deposit is not confirmed within 12 hours, the hold releases automatically.",
+                "end-ref-title": "Transfer Reference (Please Enter in Bank App)", "btn-copy": "Copy",
                 "end-bank-title": "PayID Transfer (AUS)", "end-payid-label": "PayID (Mobile)", "end-payid-note": "Enter this PayID in your banking app — it will show the name YOHAN YUN before you confirm. If your bank doesn't support PayID, please contact us for account details.", "end-bank-name": "Bank", "end-acc-owner": "Account Name", "end-acc-num": "Account Number", "end-deposit-due": "Required Deposit (50%)",
                 "end-kr-bank-title": "Korean Bank Transfer", "end-kr-bank-request": "If you'd like to pay into a Korean bank account, please contact us at dearmoment88@gmail.com or via Instagram DM (@dear_moment88) and we'll send you the account details.", "end-scam-notice": "🔒 We will never ask you to send money to a different account after booking. If you receive a message saying our bank details have changed, please check with us before paying.", "end-paypal-title": "PayPal", "end-paypal-email": "PayPal Email",
-                "end-desc-notice": "⚠️ Please specify your <strong>First & Last Name</strong> as the transfer description reference.", "end-desc-confirm": "Once you make the transfer, Yohan will confirm upon validation of bank deposits.", "end-return": "Return to Homepage",
-                "end-email-self": "Email these payment details to myself", "end-email-self-hint": "Opens your email app with everything filled in — just press send.",
-                "end-screenshot-notice": "📸 This page will not be shown again — please take a screenshot of the payment details above before leaving.",
-                "ph-notes": "e.g. Pre-wedding, Registry wedding, Couple, Maternity, Graduation / Preferred location (park, beach, city, etc.)", "ph-sig": "Type full name here..."
+                "end-desc-notice": "⚠️ Please enter your <strong>Booking Reference</strong> above as the transfer description reference.", "end-desc-confirm": "Once Yohan confirms your deposit, you will receive an official booking confirmation email.", "end-return": "Return to Homepage",
+                "end-email-self": "Email these payment details to myself", "end-email-self-hint": "We already sent a copy to your email — use this if you'd like an extra backup.",
+                "ph-notes": "e.g. Pre-wedding, Registry wedding, or Couple / Preferred location (Melbourne CBD, Fitzroy Gardens, etc.)", "ph-sig": "Type full name here..."
             },
             KO: {
                 "nav-home": "홈", "nav-about": "소개", "nav-portfolio": "포트폴리오", "nav-portfolio-mob": "포트폴리오 ↗", "nav-pricing": "패키지 안내", "nav-details": "이용 안내", "nav-reviews": "리뷰", "nav-book": "예약 신청",
@@ -880,18 +973,15 @@
                 "det-cancel-li1": "예약 후 3일 이내에 취소하시면 예약금이 전액 환불되며, 그 이후에는 환불되지 않습니다. 단, 촬영일까지 1주일이 안 남은 경우에는 3일 이내라도 환불되지 않습니다. (예: 10월 1일에 예약 → 10월 4일까지 취소 시 환불)",
                 "det-cancel-li2": "일정 변경은 1회에 한해 추가 비용 없이 가능하며, 변경 요청일이 작가의 기존 일정과 겹치지 않아야 합니다. 첫 번째 변경 이후 추가 일정 변경 시 별도 비용이 발생합니다.",
                 "det-cancel-li3": "가벼운 비에는 예정대로 촬영이 진행됩니다. 폭우, 자연재해, 또는 촬영이 불가능한 극단적인 기상 조건의 경우 무료로 일정 변경이 가능합니다.",
-                "det-travel-title": "출장 안내", "det-loc-header": "작가 출발 기준지", "det-loc-body": "Maribyrnong (마리비농 3032)", "det-travel-policy-header": "출장 및 이동 비용 정책",
-                "det-travel-li1": "<strong>시티 (멜버른 CBD):</strong> 마리비농 기준 편도 이동 시간으로 계산합니다. 대중교통 편도 1시간 이내 거리는 출장비가 없습니다.",
-                "det-travel-li1b": "<strong>그 외 지역:</strong> 구글맵 기준 마리비농에서 촬영 장소까지 대중교통 편도 시간의 2배(왕복 시간)로 출장비를 계산합니다.",
-                "det-travel-li2": "<strong>출장비:</strong> 1시간 이내는 무료이며, 1시간을 초과하면 초과 1시간마다 $50이 추가됩니다. 1시간 미만의 초과분도 1시간으로 계산합니다. (예: 편도 40분 = 왕복 1시간 20분 = $50, 편도 1시간 35분 = 왕복 3시간 10분 = $150)",
-                "det-travel-li4": "출장비는 예약 전에 미리 안내해 드립니다.",
-                "det-travel-li3": "대중교통으로 갈 수 없는 지역은 출장비 외에 우버 비용이 별도로 발생합니다.",
-                "contact-title": "궁금한 점이 있으신가요?", "contact-desc": "촬영 장소, 출장 거리 등 무엇이든 편하게 문의해 주세요.", "contact-ig": "인스타그램 DM", "contact-email": "이메일", "contact-phone": "전화 / 문자",
+                "det-travel-title": "출장 안내", "det-travel-policy-header": "출장비 안내",
+                "det-travel-li1": "<strong>출장비 무료 지역:</strong> 멜버른 시티(CBD), 칼튼 가든, 피츠로이 가든, 보타니컬 가든",
+                "det-travel-li2": "<strong>그 외 지역:</strong> 촬영 장소에 따라 출장비가 발생할 수 있습니다. 예약 전 또는 예약 시 별도로 문의해 주세요.",
+                "contact-title": "궁금한 점이 있으신가요?", "contact-desc": "촬영 장소, 출장비 등 무엇이든 편하게 문의해 주세요.", "contact-ig": "인스타그램 DM", "contact-email": "이메일", "contact-phone": "전화 / 문자",
                 "faq-title": "자주 묻는 질문", "faq-subtitle": "고객님들께서 가장 자주 문의하시는 내용을 모았습니다.",
                 "faq-q1": "예약은 얼마나 미리 해야 하나요?",
                 "faq-a1": "예약 캘린더에서 선택 가능한 날짜라면 촬영 전날까지 언제든 신청하실 수 있습니다. (당일 예약은 불가합니다) 주말 등 인기 날짜는 빨리 마감되니 여유 있게 예약하시길 권장드립니다.",
                 "faq-q2": "예약은 언제 확정되나요?",
-                "faq-a2": "예약금(50%) 입금이 확인된 순간 날짜가 최종 확정됩니다. 예약 신청서 제출만으로는 날짜가 확보되지 않으며, 다른 고객님의 입금이 먼저 확인되면 해당 날짜는 마감될 수 있습니다.",
+                "faq-a2": "예약 신청을 제출하시면 선택하신 날짜와 시간이 12시간 동안 임시 홀드됩니다. 12시간 이내에 예약금(50%) 입금이 확인되면 최종 확정되며, 기한 내 미입금 시 임시 홀드는 자동으로 해제됩니다.",
                 "faq-q3": "사진은 언제 받을 수 있나요?",
                 "faq-a3": "보정할 사진을 선택하신 후 최대 1개월 이내에 온라인 갤러리로 전달됩니다. 원본 갤러리는 2주 후, 보정본 갤러리는 1주 후 삭제되며 삭제 후에는 복구가 불가능하니 미리 다운로드해 주세요.",
                 "faq-q4": "촬영 당일에 비가 오면 어떻게 되나요?",
@@ -900,38 +990,40 @@
                 "faq-a5": "예약 후 3일 이내에 취소하시면 예약금이 전액 환불되며, 그 이후에는 환불되지 않습니다. 단, 촬영일까지 1주일이 안 남은 경우에는 3일 이내라도 환불되지 않습니다. (예: 10월 1일에 예약 → 10월 4일까지 취소 시 환불) 일정 변경은 1회에 한해 무료이며(작가 일정과 겹치지 않는 경우), 추가 변경 시 별도 비용이 발생합니다.",
                 "faq-q6": "얼굴이나 몸매 보정(성형 보정)도 가능한가요?",
                 "faq-a6": "아니요. 보정은 색감, 밝기, 피부 잡티 등 자연스러운 범위에서만 진행하며, 신체나 얼굴 형태를 바꾸는 성형 보정이나 옷 주름 펴기, 헤어 변형 같은 인위적인 보정은 하지 않습니다.",
-                "book-title": "촬영 예약 신청", "book-subtitle": "아래 달력에서 촬영이 가능한 날짜를 가볍게 터치해 다음 단계를 진행해 주세요.",
-                "notice-header": "예약 전 꼭 확인해 주세요:",
-                "notice-p1": "예약 신청서를 제출하신 뒤 예약금(50%) 입금이 확인된 순서대로 촬영 날짜가 확정됩니다. 신청서를 제출하셨더라도 입금이 늦어지면 먼저 입금하신 다른 고객님께 날짜가 넘어갈 수 있으니 유의해 주세요.",
-                "cal-select-date": "1. 원하는 촬영 날짜를 선택해 주세요", "cal-avail": "촬영 가능 일정", "cal-blocked": "마감 / 예약 불가 일정",
-                "cal-loading": "예약 가능한 날짜를 불러오는 중입니다…",
-                "cal-load-failed": "예약 가능한 날짜를 불러오지 못했습니다. 잠시 후 페이지를 새로고침해 주세요. 계속 문제가 생기면 dearmoment88@gmail.com으로 문의해 주세요.",
-                "form-main-header": "2. 예약자 정보 입력 및 약관 동의", "form-selected-date": "선택하신 일정:",
-                "lbl-fname": "이름 (First Name) *", "lbl-lname": "성 (Last Name) *", "lbl-email": "이메일 주소 *", "lbl-phone": "휴대전화 연락처 *", "lbl-time": "촬영 시간대 선택 *", "opt-choose-time": "시간대를 선택해 주세요",
-                "opt-time-1": "오전 9:00 – 오후 12:00", "opt-time-2": "오후 4:00 – 오후 7:00",
-                
-                
-                "lbl-start-time": "원하시는 시작 시간 *", "ph-start-time": "예) 오전 10:30",
-                "time-note": "선택하신 시간대 안에서 시작 시간을 적어 주세요. 예약 후 확정해 드립니다.",
-                "lbl-pkg": "패키지 등급 선택 *", "opt-choose-pkg": "구성을 선택해 주세요",
-                "lbl-notes": "촬영 종류 및 장소 *", "sig-header": "최종 이용 약관 승인", "sig-agree": "위 핵심 약관과 본 웹사이트 '이용 안내'에 고지된 모든 정책을 확인하였으며 이에 동의합니다.",
+                "book-title": "촬영 예약 신청", "book-subtitle": "패키지와 촬영 장소를 먼저 선택하시면 예약 가능한 정확한 시작 시간을 바로 확인하실 수 있습니다.",
+                "step1-pkg-title": "1. 패키지 선택",
+                "step1-pkg-desc": "패키지를 먼저 선택하면 촬영 시간에 맞춰 가능한 시작 시간만 자동으로 표시됩니다. (프리웨딩 · 레지스트리 웨딩 · 커플 촬영 전용)",
+                "step1-loc-title": "2. 촬영 장소 선택",
+                "btn-next-date": "날짜 및 시간 선택하기 →",
+                "step2-deposit-label": "예약금 (50%):",
+                "notice-header": "12시간 임시 홀드 안내:",
+                "notice-p1": "예약 신청을 제출하시면 예약금(50%)을 입금하실 수 있도록 선택하신 날짜와 시간이 12시간 동안 임시 홀드됩니다. 12시간 이내에 입금이 확인되지 않으면 해당 시간은 자동으로 다시 열립니다.",
+                "cal-select-date": "2. 날짜 및 시작 시간 선택", "cal-avail": "예약 가능", "cal-partial": "일부 예약됨", "cal-blocked": "마감 / 불가",
+                "cal-loading": "예약 가능한 일정을 불러오는 중입니다…",
+                "cal-load-failed": "예약 가능한 일정을 불러오지 못했습니다. 잠시 후 페이지를 새로고침해 주세요. 계속 문제가 생기면 dearmoment88@gmail.com으로 문의해 주세요.",
+                "slots-pick-date-first": "달력에서 날짜를 선택해 주세요",
+                "form-main-header": "3. 예약자 정보 입력 및 약관 동의", "form-selected-date": "선택하신 일정:",
+                "sum-pkg": "선택 패키지", "sum-date": "촬영 날짜", "sum-time": "촬영 시간", "sum-deposit": "예약금 (50%) / 총액",
+                "lbl-fname": "이름 (First Name) *", "lbl-lname": "성 (Last Name) *", "lbl-email": "이메일 주소 *", "lbl-phone": "휴대전화 연락처 *",
+                "lbl-notes": "촬영 종류 및 희망 장소 *", "sig-header": "최종 이용 약관 승인", "sig-agree": "위 핵심 약관과 본 웹사이트 '이용 안내'에 고지된 모든 정책을 확인하였으며 이에 동의합니다.",
                 "terms-sum-title": "핵심 약관",
                 "terms-version-label": "버전", "terms-full-pre": "전체 정책:",
-                "terms-sum-li1": "<strong>예약금:</strong> 촬영 금액의 50%를 예약금으로 받으며, 예약금 입금이 확인되어야 일정이 확정됩니다.",
+                "terms-sum-li1": "<strong>임시 홀드 및 예약금:</strong> 예약 신청 시 선택하신 시간이 12시간 동안 임시 홀드되며, 50% 예약금 입금이 확인되면 최종 확정됩니다. 기한 내 미입금 시 자동 해제됩니다.",
                 "terms-sum-li2": "<strong>환불:</strong> 예약 후 3일 이내에 취소하시면 예약금이 전액 환불되며, 그 이후에는 환불되지 않습니다. 단, 촬영일까지 1주일이 안 남은 경우에는 3일 이내라도 환불되지 않습니다. (예: 10월 1일에 예약 → 10월 4일까지 취소 시 환불)",
                 "terms-sum-li3": "<strong>일정 변경:</strong> 1회 무료 변경이 가능하며(작가 일정이 비어 있는 경우), 이후 변경 시 추가 비용이 발생합니다. 폭우나 악천후로 촬영이 불가능한 경우 무료로 일정 변경이 가능합니다.",
-                "terms-sum-li4": "<strong>출장:</strong> 마리비농 기준 대중교통 편도 1시간 이내는 무료이며, 초과 시 1시간마다(1시간 미만도 1시간으로 계산) $50이 추가됩니다. 대중교통으로 갈 수 없는 장소는 우버 요금이 별도로 청구됩니다.",
-                "terms-sum-li5": "<strong>전달:</strong> 보정본은 사진 선택 후 최대 1개월 이내에 온라인 갤러리로 전달됩니다. 원본 갤러리는 2주, 보정본 갤러리는 1주 후 삭제되며 삭제된 파일은 복구할 수 없습니다.",  "sig-label": "전자 서명 (동의의 의미로 실명을 적어 주세요) *", "btn-confirm-booking": "예약 신청하고 입금 정보 확인하기",
-                "end-locked-in": "예약 신청이 접수되었습니다,", "end-msg1": "선택하신 촬영일", "end-msg2": "예약을 확정하시려면 아래 정보로 패키지 금액의 50%에 해당하는 예약금을 보내 주세요.",
-                "end-deposit-notice": "입금이 확인되기 전까지 예약 날짜는 확정되지 않습니다. 입금 완료 전에 동일한 날짜에 다른 고객의 예약이 먼저 확정될 경우, 원하시는 날짜를 더 이상 이용하지 못하실 수 있습니다.",
+                "terms-sum-li4": "<strong>출장비:</strong> 멜버른 시티(CBD), 칼튼 가든, 피츠로이 가든, 보타니컬 가든은 출장비가 없으며, 그 외 지역은 장소에 따라 출장비가 발생할 수 있으니 별도 문의해 주세요.",
+                "terms-sum-li5": "<strong>전달:</strong> 보정본은 사진 선택 후 최대 1개월 이내에 온라인 갤러리로 전달됩니다. 원본 갤러리는 2주, 보정본 갤러리는 1주 후 삭제되며 삭제된 파일은 복구할 수 없습니다.",
+                "sig-label": "전자 서명 (동의의 의미로 실명을 적어 주세요) *", "btn-confirm-booking": "12시간 임시 홀드 및 입금 계좌 확인하기",
+                "end-locked-in": "12시간 임시 홀드가 완료되었습니다,", "end-msg1": "선택하신 촬영일", "end-msg2": "시간이 임시로 확보되었습니다. 아래 정보로 50% 예약금을 입금해 주시면 확인 후 확정 메일을 보내드립니다.",
+                "end-deposit-notice": "선택하신 시간은 12시간 동안 단독으로 홀드됩니다. 입금 계좌와 예약번호는 입력하신 이메일로도 자동 발송되었습니다. 12시간 내 미입금 시 홀드는 자동 해제됩니다.",
+                "end-ref-title": "입금 메모 (Reference — 은행 앱에 꼭 입력해 주세요)", "btn-copy": "복사",
                 "end-bank-title": "호주 PayID 송금", "end-payid-label": "PayID (휴대폰)", "end-payid-note": "은행 앱에서 이 PayID를 입력하면 송금 전에 예금주 이름 YOHAN YUN이 표시됩니다. PayID를 지원하지 않는 은행이라면 연락 주시면 계좌 정보를 안내해 드립니다.", "end-bank-name": "은행명", "end-acc-owner": "예금주 명", "end-acc-num": "계좌 번호", "end-deposit-due": "예약금 (50%)",
                 "end-kr-bank-title": "한국 계좌 송금", "end-kr-bank-request": "한국 계좌로 송금을 원하시면 dearmoment88@gmail.com 또는 인스타그램 DM(@dear_moment88)으로 연락 주세요. 계좌 정보를 따로 안내해 드립니다.", "end-scam-notice": "🔒 예약 후 입금 계좌가 바뀌었다고 안내하는 일은 없습니다. 계좌가 변경되었다는 연락을 받으시면 송금 전에 반드시 저희에게 확인해 주세요.", "end-paypal-title": "페이팔 (PayPal)", "end-paypal-email": "페이팔 이메일",
-                "end-desc-notice": "⚠️ 송금하실 때 메모(Reference)란에 예약자 성함(First & Last Name)을 적어 주세요.", 
-                "end-desc-confirm": "입금이 확인되면 남겨주신 연락처로 예약 확정을 안내해 드립니다.",
+                "end-desc-notice": "⚠️ 송금하실 때 메모(Reference)란에 위 <strong>예약번호(Reference)</strong>를 꼭 입력해 주세요.",
+                "end-desc-confirm": "입금이 확인되면 입력하신 이메일로 공식 예약 확정 안내를 보내드립니다.",
                 "end-return": "홈화면으로 돌아가기",
-                "end-email-self": "입금 정보를 내 이메일로 보내기", "end-email-self-hint": "메일 앱이 열리고 내용이 자동으로 채워져요. 보내기만 누르시면 됩니다.",
-                "end-screenshot-notice": "📸 이 화면은 다시 표시되지 않습니다. 페이지를 떠나기 전에 위 입금 정보를 꼭 캡처해 두세요.",
-                "ph-notes": "예) 프리웨딩, 레지스트리 웨딩, 커플, 만삭, 졸업 사진 / 원하시는 장소 (공원, 해변, 도심 등)", "ph-sig": "한글/영문 정자 실명을 여기에 입력하세요..."
+                "end-email-self": "입금 정보를 내 이메일로 다시 보내기", "end-email-self-hint": "입력하신 이메일로 이미 자동 발송되었습니다. 별도 백업이 필요할 때 사용하세요.",
+                "ph-notes": "예) 프리웨딩, 레지스트리 웨딩, 커플 스냅 / 희망 장소 (멜버른 시티, 피츠로이 가든 등)", "ph-sig": "한글/영문 정자 실명을 여기에 입력하세요..."
             }
         };
 
@@ -947,7 +1039,11 @@
             document.getElementById('active-lang-label-mobile').textContent = currentLang;
             document.documentElement.lang = (currentLang === 'KO') ? 'ko' : 'en';
             applyTranslations();
+            renderStep1Cards();
+            renderStep2Header();
             renderCalendar();
+            renderTimeSlots();
+            renderStep3Summary();
             renderReviews();
         }
 
@@ -960,8 +1056,6 @@
 
             const notesTextarea = document.getElementById('concept-notes');
             if (notesTextarea) { notesTextarea.placeholder = dict["ph-notes"] || ""; }
-            const startTimeInput = document.getElementById('start-time');
-            if (startTimeInput) { startTimeInput.placeholder = dict["ph-start-time"] || ""; }
 
             const sigInput = document.getElementById('signature');
             if (sigInput) { sigInput.placeholder = dict["ph-sig"] || ""; }
@@ -976,26 +1070,37 @@
 
     <script>
         /* ==========================================================================
-           1. BOOKED DATES & MONTHS MANAGEMENT (수동 예약 비활성화 리스트)
+           1. AUTOMATED BOOKING BACKEND & AVAILABILITY LOADER
            ========================================================================== */
-        // Blocked dates are managed in the Google Sheet below (BLOCKED_DATES_SHEET_ID).
-        const bookedDates = [];
-        const blockedMonths = ['2026-08'];
-        // Every date on or after this one is blocked (YYYY-MM-DD). Set to '' to lift.
-        const bookingCutoffDate = '';
-        // Update this date whenever the Key Terms or policies change; it is shown above the consent checkbox and sent with each booking
-        const TERMS_VERSION = '2026-11-16';
+        // Deployed Google Apps Script Web App URL (Dear Moment Booking v1)
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzLcdDK7vdtNe4LdcDzWcdfpEutyx22kpSKB48TlOzb6Ssl9QSp4Hs7RVB5t0MbPXb6IA/exec';
 
-        // More blocked dates come from a Google Sheet shared as "anyone with
-        // the link can view", so dates can be blocked from the Sheets app
-        // without editing this file. Every date written anywhere in the first
-        // tab is blocked; "2026-12-20 ~ 2027-01-05" in one cell blocks a range.
+        // Fallback CSV Sheet ID (still used automatically until APPS_SCRIPT_URL is configured)
         const BLOCKED_DATES_SHEET_ID = '1WPM-PUp0xxD8wWhD7omty9Nge4Ha61f4hSIg1PWOnQ0';
 
+        // Update this date whenever the Key Terms or policies change
+        const TERMS_VERSION = '2026-12-17';
+
+        const BOOKING_PACKAGES = [
+            { id: 'Mini',   hours: 1, price: 450,  koName: '미니',   enName: 'Mini',   koMeta: '1시간 · 보정본 10장 · 1장소', enMeta: '1 Hour · 10 Retouched · 1 Location' },
+            { id: 'Moment', hours: 2, price: 750,  koName: '모먼트', enName: 'Moment', koMeta: '2시간 · 보정본 25장 · 2장소', enMeta: '2 Hours · 25 Retouched · 2 Locations', popular: true },
+            { id: 'Story',  hours: 3, price: 1200, koName: '스토리', enName: 'Story',  koMeta: '3시간 · 보정본 60장 · 3장소', enMeta: '3 Hours · 60 Retouched · 3 Locations' }
+        ];
+
+        const blockedMonths = ['2026-08'];
+        const bookingCutoffDate = '';
+        let bookedDates = [];        // Full-day blocked dates (from Tab 1)
+        let activeBookings = [];     // Timed bookings { date, start, end, status }
+        let bookingSettings = {
+            openHour: 8,
+            closeHour: 20,
+            bufferHours: 1,
+            eveningGardenStart: 17,
+            allowMorningGarden: true,
+            holdHours: 12
+        };
+
         const MONTH_NAMES = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
-        // Each entry: a pattern for one way a date can appear, and how to read
-        // [year, month, day] from it. Slash dates are day-first (Australia)
-        // unless that is impossible (e.g. 10/15/2026).
         const SHEET_DATE_PATTERNS = [
             [/(\d{4})\s*[-./]\s*(\d{1,2})\s*[-./]\s*(\d{1,2})/g, m => [m[1], m[2], m[3]]],
             [/(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/g, m => [m[1], m[2], m[3]]],
@@ -1017,10 +1122,7 @@
             return found.sort((a, b) => a.start - b.start);
         }
 
-        // Until the sheet has been read the calendar stays locked: with the
-        // booked dates living only in the sheet, showing it early (or after a
-        // failed load) would present booked dates as available.
-        let blockedDatesStatus = BLOCKED_DATES_SHEET_ID ? 'loading' : 'ready';
+        let blockedDatesStatus = (APPS_SCRIPT_URL || BLOCKED_DATES_SHEET_ID) ? 'loading' : 'ready';
 
         async function fetchSheetText() {
             for (let attempt = 0; attempt < 3; attempt++) {
@@ -1033,14 +1135,49 @@
             return null;
         }
 
-        async function loadSheetBlockedDates() {
-            if (!BLOCKED_DATES_SHEET_ID) return;
+        async function loadAvailability() {
+            blockedDatesStatus = 'loading';
+            renderCalendar();
+
+            // Primary: live Google Apps Script JSON endpoint (Settings + Tab 1 blocked dates + active hourly bookings)
+            if (APPS_SCRIPT_URL) {
+                for (let attempt = 0; attempt < 3; attempt++) {
+                    if (attempt) await new Promise(r => setTimeout(r, 1500));
+                    try {
+                        const res = await fetch(`${APPS_SCRIPT_URL}?action=availability`, { cache: 'no-store' });
+                        if (res.ok) {
+                            const data = await res.json();
+                            if (data && data.ok) {
+                                if (data.settings) bookingSettings = Object.assign(bookingSettings, data.settings);
+                                bookedDates = Array.isArray(data.blockedDates) ? data.blockedDates : [];
+                                activeBookings = Array.isArray(data.bookings) ? data.bookings : [];
+                                blockedDatesStatus = 'ready';
+                                renderStep1Cards();
+                                renderCalendar();
+                                renderTimeSlots();
+                                return;
+                            }
+                        }
+                    } catch (e) { /* retry */ }
+                }
+                blockedDatesStatus = 'failed';
+                renderCalendar();
+                return;
+            }
+
+            // Fallback (before APPS_SCRIPT_URL is configured): load Tab 1 CSV blocked dates
+            if (!BLOCKED_DATES_SHEET_ID) {
+                blockedDatesStatus = 'ready';
+                renderCalendar();
+                return;
+            }
             const text = await fetchSheetText();
             if (text === null) {
                 blockedDatesStatus = 'failed';
                 renderCalendar();
                 return;
             }
+            bookedDates = [];
             const dates = findSheetDates(text);
             for (let i = 0; i < dates.length; i++) {
                 let first = dates[i].date, last = first;
@@ -1056,6 +1193,7 @@
             }
             blockedDatesStatus = 'ready';
             renderCalendar();
+            renderTimeSlots();
         }
 
         /* ==========================================================================
@@ -1146,10 +1284,10 @@
             if (pushHistory && !(history.state && history.state.page === pageId)) {
                 try { history.pushState({ page: pageId }, '', '#' + pageId); } catch (e) {}
             }
-            // 다른 페이지에서 예약 페이지로 다시 들어오면 항상 캘린더(1단계)부터 보여줌 (예약 완료 화면은 유지)
+            // 다른 페이지에서 예약 페이지로 다시 들어오면 항상 1단계부터 보여줌 (예약 완료 화면은 유지)
             const bookingPage = document.getElementById('booking');
-            const step3 = document.getElementById('step-3-deposit');
-            if (pageId === 'booking' && bookingPage && bookingPage.classList.contains('hidden') && step3 && step3.classList.contains('hidden')) { goToStep(1); }
+            const step4 = document.getElementById('step-4-deposit');
+            if (pageId === 'booking' && bookingPage && bookingPage.classList.contains('hidden') && step4 && step4.classList.contains('hidden')) { goToStep(1); }
 
             const pages = document.querySelectorAll('.page-view');
             pages.forEach(page => { page.classList.add('hidden'); page.classList.remove('block', 'flex'); });
@@ -1168,39 +1306,202 @@
         window.addEventListener('popstate', (e) => {
             showPage((e.state && e.state.page) || 'home', false);
         });
-        (function initHistory() {
+        function initHistory() {
             try {
                 const initialHash = window.location.hash.replace('#', '');
                 const initialPage = document.getElementById(initialHash) && document.querySelector('#' + initialHash + '.page-view') ? initialHash : 'home';
                 history.replaceState({ page: initialPage }, '', initialPage === 'home' ? window.location.pathname + window.location.search : '#' + initialPage);
                 if (initialPage !== 'home') { showPage(initialPage, false); }
             } catch (e) {}
-        })();
+        }
 
         function goToBookingAndSelect(packageName) {
+            selectedPackageId = packageName;
+            selectedStartHour = null;
             showPage('booking');
-            const selectEl = document.getElementById('package-select');
-            if(selectEl) { selectEl.value = packageName; updateDynamicDepositEstimate(); }
+            goToStep(1);
         }
 
         /* ==========================================================================
-           3. CALENDAR GENERATOR
+           3. PACKAGE, CALENDAR & HOURLY SLOT ENGINE (1h AUTO TRAVEL BUFFER)
            ========================================================================== */
         let currentDate = new Date();
+        let selectedPackageId = 'Moment';
+        let selectedLocationStyle = 'city'; // 'city' | 'garden'
         let selectedDateStr = null;
-        let selectedDayOfWeek = null;
+        let selectedStartHour = null;
+        let currentBookingStep = 1;
+        const maxCalendarDate = new Date(2027, 2, 1); // 2027년 3월까지만 표시
+
+        function getSelectedPackage() {
+            return BOOKING_PACKAGES.find(p => p.id === selectedPackageId) || BOOKING_PACKAGES[1];
+        }
+
+        function fmtHour(h) {
+            const h12 = h % 12 === 0 ? 12 : h % 12;
+            if (currentLang === 'KO') {
+                return `${h >= 12 ? '오후' : '오전'} ${h12}:00`;
+            }
+            return `${h12}:00 ${h >= 12 ? 'PM' : 'AM'}`;
+        }
+
+        function fmtRange(s, e) {
+            return `${fmtHour(s)} – ${fmtHour(e)}`;
+        }
+
+        function formatPrettyDate(dateStr) {
+            if (!dateStr) return '';
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+            return (currentLang === 'KO') ? `${y}년 ${m}월 ${d}일` : `${monthNames[m - 1]} ${d}, ${y}`;
+        }
+
+        function isGardenStartHour(startHour) {
+            if (bookingSettings.allowMorningGarden && startHour === 8) return true;
+            if (startHour >= bookingSettings.eveningGardenStart) return true;
+            return false;
+        }
+
+        function isWeekdayDate(dateStr) {
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const dow = new Date(y, m - 1, d).getDay();
+            return dow >= 1 && dow <= 5;
+        }
+
+        function getDateSlots(dateStr) {
+            const pkg = getSelectedPackage();
+            const { openHour, closeHour, bufferHours } = bookingSettings;
+            const dayBookings = activeBookings.filter(b => b.date === dateStr);
+            const weekday = isWeekdayDate(dateStr);
+            const slots = [];
+
+            for (let s = openHour; s + pkg.hours <= closeHour; s++) {
+                const e = s + pkg.hours;
+                const gardenOk = isGardenStartHour(s);
+                let status = 'available';
+                let reason = '';
+
+                const direct = dayBookings.find(b => s < b.end && e > b.start);
+                if (direct) {
+                    status = 'blocked';
+                    reason = direct.status === 'hold' ? 'hold' : 'booked';
+                } else {
+                    const buffered = dayBookings.find(b => s < (b.end + bufferHours) && e > (b.start - bufferHours));
+                    if (buffered) {
+                        status = 'blocked';
+                        reason = 'buffer';
+                    } else if (selectedLocationStyle === 'garden' && !gardenOk) {
+                        status = 'filtered';
+                        reason = 'city_only';
+                    } else if (pkg.id === 'Mini' && weekday && s === 12) {
+                        status = 'filtered';
+                        reason = 'weekday_lunch';
+                    }
+                }
+                slots.push({ start: s, end: e, gardenOk, status, reason });
+            }
+            return slots;
+        }
+
+        function renderStep1Cards() {
+            const pkgContainer = document.getElementById('booking-package-cards');
+            const locContainer = document.getElementById('booking-location-cards');
+            if (!pkgContainer || !locContainer) return;
+            const isKo = currentLang === 'KO';
+
+            pkgContainer.innerHTML = BOOKING_PACKAGES.map(p => {
+                const active = p.id === selectedPackageId;
+                return `
+                    <button type="button" onclick="selectBookingPackage('${p.id}')" class="choice-card ${active ? 'active' : ''} rounded-2xl p-5 text-left flex flex-col">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="font-bold text-slate-900 text-base">${isKo ? p.koName : p.enName}</span>
+                            ${p.popular ? `<span class="text-xs px-2 py-0.5 rounded-full bg-slate-900 text-white font-semibold">${isKo ? '인기' : 'Popular'}</span>` : ''}
+                        </div>
+                        <div class="flex items-baseline gap-2 mb-2">
+                            <span class="text-2xl font-bold text-slate-900">$${p.price.toLocaleString()}</span>
+                            <span class="text-xs text-slate-500">${isKo ? `예약금 $${p.price / 2}` : `50% deposit $${p.price / 2}`}</span>
+                        </div>
+                        <p class="text-xs text-slate-500 leading-relaxed">${isKo ? p.koMeta : p.enMeta}</p>
+                    </button>
+                `;
+            }).join('');
+
+            const isMini = selectedPackageId === 'Mini';
+            const locItems = [
+                {
+                    id: 'city',
+                    icon: 'fa-city',
+                    title: isKo ? '시티' : (isMini ? 'City' : 'City Only')
+                },
+                {
+                    id: 'garden',
+                    icon: 'fa-leaf',
+                    title: isMini
+                        ? (isKo ? '가든' : 'Garden')
+                        : (isKo ? '시티 & 가든' : 'City & Garden')
+                }
+            ];
+
+            locContainer.innerHTML = locItems.map(l => {
+                const active = selectedLocationStyle === l.id;
+                return `
+                    <button type="button" onclick="selectBookingLocation('${l.id}')" class="choice-card ${active ? 'active' : ''} rounded-2xl p-4 text-left flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl ${active ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600'} flex items-center justify-center shrink-0">
+                            <i class="fas ${l.icon} text-sm"></i>
+                        </div>
+                        <div class="font-bold text-slate-900 text-sm">${l.title}</div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectBookingPackage(id) {
+            selectedPackageId = id;
+            selectedStartHour = null;
+            renderStep1Cards();
+        }
+
+        function selectBookingLocation(style) {
+            selectedLocationStyle = style;
+            selectedStartHour = null;
+            renderStep1Cards();
+        }
+
+        function getLocationLabel(style = selectedLocationStyle) {
+            const isKo = currentLang === 'KO';
+            const isMini = selectedPackageId === 'Mini';
+            if (style === 'garden') {
+                return isMini
+                    ? (isKo ? '가든' : 'Garden')
+                    : (isKo ? '시티 & 가든' : 'City & Garden');
+            }
+            return isKo ? '시티' : (isMini ? 'City' : 'City Only');
+        }
+
+        function renderStep2Header() {
+            const summaryEl = document.getElementById('step2-selection-summary');
+            const depositEl = document.getElementById('step2-deposit-amount');
+            if (!summaryEl || !depositEl) return;
+            const pkg = getSelectedPackage();
+            const isKo = currentLang === 'KO';
+            const locTxt = getLocationLabel();
+            summaryEl.textContent = isKo
+                ? `${pkg.koName} (${pkg.hours}시간 · $${pkg.price.toLocaleString()}) · ${locTxt}`
+                : `${pkg.enName} (${pkg.hours}h · $${pkg.price.toLocaleString()}) · ${locTxt}`;
+            depositEl.textContent = `$${(pkg.price / 2).toLocaleString()}`;
+        }
 
         function renderCalendar() {
             const daysContainer = document.getElementById('calendar-days');
             const monthDisplay = document.getElementById('current-month-display');
+            if (!daysContainer || !monthDisplay) return;
             daysContainer.innerHTML = '';
-            
+
             const year = currentDate.getFullYear();
             const month = currentDate.getMonth();
             const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-            
-            if (currentLang === 'KO') { monthDisplay.textContent = `${year}년 ${month + 1}월`; }
-            else { monthDisplay.textContent = `${monthNames[month]} ${year}`; }
+
+            monthDisplay.textContent = (currentLang === 'KO') ? `${year}년 ${month + 1}월` : `${monthNames[month]} ${year}`;
 
             const now = new Date();
             const prevMonthBtn = document.getElementById('prev-month-btn');
@@ -1210,24 +1511,34 @@
 
             const firstDay = new Date(year, month, 1).getDay();
             const daysInMonth = new Date(year, month + 1, 0).getDate();
-            const today = new Date(); today.setHours(0,0,0,0);
+            const today = new Date(); today.setHours(0, 0, 0, 0);
 
             for (let i = 0; i < firstDay; i++) { daysContainer.appendChild(document.createElement('div')); }
 
             for (let i = 1; i <= daysInMonth; i++) {
                 const dayButton = document.createElement('button');
-                dayButton.type = "button"; dayButton.textContent = i;
-                dayButton.className = 'date-btn text-slate-700 font-bold bg-slate-50 border border-gray-100 hover:border-slate-300 shadow-sm';
-                
-                const dayDate = new Date(year, month, i); dayDate.setHours(0,0,0,0);
-                const monthStr = String(month + 1).padStart(2, '0'); const dayStr = String(i).padStart(2, '0');
-                const dateCompareKey = `${year}-${monthStr}-${dayStr}`; const monthCompareKey = `${year}-${monthStr}`;
+                dayButton.type = "button";
+                dayButton.textContent = i;
+                dayButton.className = 'date-btn text-slate-700 font-bold bg-slate-50 border border-gray-100 hover:border-slate-300 shadow-sm text-sm';
 
-                if (dayDate <= today || bookedDates.includes(dateCompareKey) || blockedMonths.includes(monthCompareKey) || (bookingCutoffDate && dateCompareKey >= bookingCutoffDate)) {
+                const dayDate = new Date(year, month, i); dayDate.setHours(0, 0, 0, 0);
+                const monthStr = String(month + 1).padStart(2, '0');
+                const dayStr = String(i).padStart(2, '0');
+                const dateCompareKey = `${year}-${monthStr}-${dayStr}`;
+                const monthCompareKey = `${year}-${monthStr}`;
+
+                const slots = getDateSlots(dateCompareKey);
+                const availCount = slots.filter(s => s.status === 'available').length;
+                const hasAnyBooking = activeBookings.some(b => b.date === dateCompareKey);
+
+                const isBlocked = dayDate <= today || bookedDates.includes(dateCompareKey) || blockedMonths.includes(monthCompareKey) || (bookingCutoffDate && dateCompareKey >= bookingCutoffDate) || availCount === 0;
+
+                if (isBlocked) {
                     dayButton.disabled = true;
                 } else {
-                    dayButton.onclick = () => { if (blockedDatesStatus === 'ready') selectDate(year, month, i, dayButton); };
-                    if(selectedDateStr === dateCompareKey) { dayButton.classList.add('selected'); }
+                    if (hasAnyBooking) dayButton.classList.add('has-partial');
+                    dayButton.onclick = () => { if (blockedDatesStatus === 'ready') selectDate(dateCompareKey); };
+                    if (selectedDateStr === dateCompareKey) { dayButton.classList.add('selected'); }
                 }
                 daysContainer.appendChild(dayButton);
             }
@@ -1239,8 +1550,6 @@
             document.getElementById('calendar-load-failed').classList.toggle('hidden', blockedDatesStatus !== 'failed');
         }
 
-        const maxCalendarDate = new Date(2027, 2, 1); // 2027년 3월까지만 표시
-
         function changeMonth(delta) {
             const newDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + delta, 1);
             const now = new Date();
@@ -1249,144 +1558,249 @@
             renderCalendar();
         }
 
-        function selectDate(year, month, day, buttonElement) {
-            document.querySelectorAll('.date-btn.selected').forEach(el => el.classList.remove('selected'));
-            buttonElement.classList.add('selected');
-            
-            const monthStr = String(month + 1).padStart(2, '0'); const dayStr = String(day).padStart(2, '0');
-            selectedDateStr = `${year}-${monthStr}-${dayStr}`;
-            
-            const dateObj = new Date(year, month, day, 12, 0, 0);
-            selectedDayOfWeek = dateObj.getDay();
-
-            const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-            let prettyDateStr = (currentLang === 'KO') ? `${year}년 ${month + 1}월 ${day}일` : `${monthNames[month]} ${day}, ${year}`;
-            
-            document.getElementById('display-selected-date').textContent = prettyDateStr;
-            document.getElementById('final-date').textContent = prettyDateStr;
-            
-            setTimeout(() => { goToStep(2); }, 250);
+        function selectDate(dateStr) {
+            selectedDateStr = dateStr;
+            selectedStartHour = null;
+            renderCalendar();
+            renderTimeSlots();
         }
 
+        function renderTimeSlots() {
+            const heading = document.getElementById('slots-date-heading');
+            const subInfo = document.getElementById('slots-sub-info');
+            const grid = document.getElementById('time-slots-grid');
+            const lightNote = document.getElementById('slots-lighting-note');
+            if (!heading || !grid || !lightNote) return;
+
+            const isKo = currentLang === 'KO';
+            const pkg = getSelectedPackage();
+            const { bufferHours, allowMorningGarden, eveningGardenStart } = bookingSettings;
+
+            lightNote.innerHTML = isKo
+                ? `<i class="fas fa-sun text-amber-500 mr-1.5"></i>한낮 강한 햇빛 구간(${fmtHour(9)} ~ ${fmtHour(eveningGardenStart - 1)})은 <strong>시티 전용</strong>이며, 가든 촬영은 ${allowMorningGarden ? `${fmtHour(8)} 및 ` : ''}${fmtHour(eveningGardenStart)} 이후로 진행됩니다.`
+                : `<i class="fas fa-sun text-amber-500 mr-1.5"></i>Midday slots (${fmtHour(9)} – ${fmtHour(eveningGardenStart - 1)}) are <strong>City Only</strong> due to harsh sun. Garden shoots run at ${allowMorningGarden ? `${fmtHour(8)} & ` : ''}${fmtHour(eveningGardenStart)} onwards.`;
+
+            if (!selectedDateStr) {
+                heading.textContent = translations[currentLang]['slots-pick-date-first'];
+                subInfo.textContent = isKo
+                    ? `${pkg.koName}(${pkg.hours}시간) 기준 예약 가능한 시작 시간이 여기에 표시됩니다.`
+                    : `Available start times for ${pkg.enName} (${pkg.hours}h) will appear here.`;
+                grid.innerHTML = '';
+                return;
+            }
+
+            heading.textContent = formatPrettyDate(selectedDateStr);
+            const slots = getDateSlots(selectedDateStr);
+            const availableSlots = slots.filter(s => s.status === 'available');
+            const displaySlots = slots.filter(s => s.status !== 'filtered');
+
+            subInfo.textContent = isKo
+                ? `예약 가능 ${availableSlots.length}개 · 촬영 간 ${bufferHours}시간 이동 여유 자동 적용`
+                : `${availableSlots.length} start times available · ${bufferHours}h travel buffer applied`;
+
+            if (availableSlots.length === 0) {
+                grid.innerHTML = `<div class="col-span-full p-4 bg-slate-50 border border-gray-200 rounded-xl text-xs text-slate-500 text-center">${
+                    isKo ? '선택하신 날짜에는 가능한 시간이 없습니다. 다른 날짜를 선택해 주세요.' : 'No available slots on this date. Please choose another date.'
+                }</div>`;
+                return;
+            }
+
+            grid.innerHTML = displaySlots.map(s => {
+                const rangeTxt = fmtRange(s.start, s.end);
+                const badge = selectedLocationStyle === 'garden'
+                    ? `<span class="text-xs px-2 py-0.5 rounded bg-emerald-50 text-emerald-900 font-medium">${getLocationLabel('garden')}</span>`
+                    : `<span class="text-xs px-2 py-0.5 rounded bg-gray-100 text-slate-600 font-medium">${getLocationLabel('city')}</span>`;
+
+                if (s.status === 'available') {
+                    return `
+                        <button type="button" onclick="selectTimeSlot(${s.start})" class="slot-btn ${selectedStartHour === s.start ? 'selected' : ''}">
+                            <div class="font-bold text-sm mb-1.5">${rangeTxt}</div>
+                            <div class="flex items-center justify-between gap-2">
+                                ${badge}
+                                <span class="text-xs font-semibold text-slate-700">${isKo ? '선택 →' : 'Select →'}</span>
+                            </div>
+                        </button>
+                    `;
+                } else {
+                    const reasonTxt = s.reason === 'buffer'
+                        ? (isKo ? '이동 시간 마감' : 'Travel Buffer')
+                        : s.reason === 'hold'
+                            ? (isKo ? '임시 홀드 중' : 'Temporarily Held')
+                            : (isKo ? '예약 마감' : 'Booked');
+                    return `
+                        <div class="slot-blocked">
+                            <div class="font-medium text-sm line-through text-slate-400 mb-1">${rangeTxt}</div>
+                            <div class="text-xs text-slate-400">${reasonTxt}</div>
+                        </div>
+                    `;
+                }
+            }).join('');
+        }
+
+        function selectTimeSlot(startHour) {
+            selectedStartHour = startHour;
+            renderStep3Summary();
+            goToStep(3);
+        }
+
+        function renderStep3Summary() {
+            if (!selectedDateStr || selectedStartHour === null) return;
+            const pkg = getSelectedPackage();
+            const isKo = currentLang === 'KO';
+            const prettyDate = formatPrettyDate(selectedDateStr);
+            const timeRange = fmtRange(selectedStartHour, selectedStartHour + pkg.hours);
+
+            const elSummary = document.getElementById('display-selected-summary');
+            if (elSummary) elSummary.textContent = `${prettyDate} · ${timeRange}`;
+            const elPkg = document.getElementById('sum-pkg-val');
+            if (elPkg) elPkg.textContent = isKo ? `${pkg.koName} (${pkg.hours}시간)` : `${pkg.enName} (${pkg.hours}h)`;
+            const elDate = document.getElementById('sum-date-val');
+            if (elDate) elDate.textContent = prettyDate;
+            const elTime = document.getElementById('sum-time-val');
+            if (elTime) elTime.textContent = timeRange;
+            const elPrice = document.getElementById('sum-price-val');
+            if (elPrice) elPrice.textContent = `$${(pkg.price / 2).toLocaleString()} / $${pkg.price.toLocaleString()}`;
+        }
 
         function goToStep(step) {
-            document.getElementById('step-1-calendar').classList.add('hidden');
-            document.getElementById('step-2-form').classList.add('hidden');
-            document.getElementById('step-3-deposit').classList.add('hidden');
+            currentBookingStep = step;
+            document.getElementById('step-1-package').classList.add('hidden');
+            document.getElementById('step-2-calendar').classList.add('hidden');
+            document.getElementById('step-3-form').classList.add('hidden');
+            document.getElementById('step-4-deposit').classList.add('hidden');
+
             const progressBar = document.getElementById('progress-bar');
-            if (step === 1) { document.getElementById('step-1-calendar').classList.remove('hidden'); progressBar.style.width = '33%'; } 
-            else if (step === 2) {
-                document.getElementById('step-2-form').classList.remove('hidden'); progressBar.style.width = '66%';
-            } 
-            else if (step === 3) { document.getElementById('step-3-deposit').classList.remove('hidden'); progressBar.style.width = '100%'; }
-        }
-
-        function updateDynamicDepositEstimate() {
-            const packageVal = document.getElementById('package-select').value;
-
-            let finalPrice = 0;
-            if (packageVal === 'Mini') finalPrice = 450;
-            else if (packageVal === 'Moment') finalPrice = 750;
-            else if (packageVal === 'Story') finalPrice = 1200;
-
-            document.getElementById('display-deposit-amount').textContent = `$${(finalPrice / 2).toFixed(2)}`;
+            if (step === 1) {
+                document.getElementById('step-1-package').classList.remove('hidden');
+                progressBar.style.width = '25%';
+                renderStep1Cards();
+            } else if (step === 2) {
+                document.getElementById('step-2-calendar').classList.remove('hidden');
+                progressBar.style.width = '50%';
+                renderStep2Header();
+                renderCalendar();
+                renderTimeSlots();
+            } else if (step === 3) {
+                document.getElementById('step-3-form').classList.remove('hidden');
+                progressBar.style.width = '75%';
+                renderStep3Summary();
+            } else if (step === 4) {
+                document.getElementById('step-4-deposit').classList.remove('hidden');
+                progressBar.style.width = '100%';
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         /* ==========================================================================
-           5. AJAX TRANSMISSION ENGINE
+           5. AUTOMATED SUBMISSION ENGINE (Google Apps Script)
            ========================================================================== */
-        function handleFormSubmit(event) {
+        async function handleFormSubmit(event) {
             event.preventDefault();
-            
-            const firstName = document.getElementById('fname').value; const lastName = document.getElementById('lname').value;
-            const email = document.getElementById('email').value; const phone = document.getElementById('phone').value;
-            const packageVal = document.getElementById('package-select').value;
-            const conceptNotes = document.getElementById('concept-notes').value.trim(); const signature = document.getElementById('signature').value;
-            const selectedDate = document.getElementById('final-date').textContent;
+            if (!selectedDateStr || selectedStartHour === null) {
+                goToStep(2);
+                return;
+            }
 
-            let finalPrice = 0;
-            if (packageVal === 'Mini') finalPrice = 450;
-            else if (packageVal === 'Moment') finalPrice = 750;
-            else if (packageVal === 'Story') finalPrice = 1200;
-
-            // Record exactly which terms the client saw and when they agreed
-            const agreedAt = new Date();
-            const agreedAtMelbourne = agreedAt.toLocaleString('en-AU', { timeZone: 'Australia/Melbourne', dateStyle: 'full', timeStyle: 'long' });
+            const pkg = getSelectedPackage();
+            const firstName = document.getElementById('fname').value.trim();
+            const lastName = document.getElementById('lname').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const conceptNotes = document.getElementById('concept-notes').value.trim();
+            const signature = document.getElementById('signature').value.trim();
             const termsShown = [...document.querySelectorAll('#terms-summary li')].map(li => `  * ${li.textContent.trim()}`).join('\n');
-
-            const targetEmail = "dearmoment88@gmail.com";
-            const emailSubject = `[Dear Moment Booking] - ${firstName} ${lastName} (${selectedDate})`;
-            
-            const emailBody = `Dear Moment Photography Booking Request Contract Details:
-
-- Client Name: ${firstName} ${lastName}
-- Contact Email: ${email}
-- Contact Phone: ${phone}
-- Requested Shoot Date: ${selectedDate}
-- Preferred Time: ${document.getElementById('time-select').value}
-- Preferred Start Time: ${document.getElementById('start-time').value}
-- Chosen Package Grade: ${packageVal}
-- Calculated Session Price: $${finalPrice.toFixed(2)}
-- 50% Required Deposit Rate: $${(finalPrice / 2).toFixed(2)}
-- Concept & Landmark Notes: ${conceptNotes}
-- Digital Legal Signature: ${signature}
-
-Terms Agreement Record:
-- Terms Version Agreed: ${TERMS_VERSION}
-- Agreed At: ${agreedAtMelbourne} (Melbourne) / ${agreedAt.toISOString()} (UTC)
-- Page Language: ${currentLang}
-- Key Terms Shown to Client:
-${termsShown}`;
+            const prettyDate = formatPrettyDate(selectedDateStr);
+            const timeRange = fmtRange(selectedStartHour, selectedStartHour + pkg.hours);
 
             const submitBtn = document.getElementById('submit-btn');
             submitBtn.disabled = true;
-            submitBtn.textContent = currentLang === 'KO' ? '전송 중...' : 'Sending...';
+            submitBtn.textContent = currentLang === 'KO' ? '예약 처리 중...' : 'Securing your slot...';
 
-            fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    access_key: '1d5b2ee4-a866-4eee-8df3-224db2d8e2fb',
-                    subject: emailSubject,
-                    from_name: `${firstName} ${lastName}`,
-                    message: emailBody,
-                    replyto: email,
-                    botcheck: document.getElementById('botcheck').checked
-                })
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    document.getElementById('display-fname').textContent = firstName;
-                    updateDynamicDepositEstimate();
-                    goToStep(3);
-                    document.getElementById('email-self-btn').href = buildSelfEmailLink({
-                        email, date: selectedDate,
-                        time: document.getElementById('time-select').selectedOptions[0].text,
-                        startTime: document.getElementById('start-time').value,
-                        pkg: document.getElementById('package-select').selectedOptions[0].text,
-                        deposit: document.getElementById('display-deposit-amount').textContent,
-                    });
-                } else {
-                    throw new Error('failed');
-                }
-            })
-            .catch(() => {
-                alert(currentLang === 'KO' ? '전송 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.' : 'Failed to send. Please try again.');
+            if (!APPS_SCRIPT_URL) {
+                alert(currentLang === 'KO'
+                    ? 'Google Apps Script URL이 아직 연결되지 않았습니다. 설정 가이드에 따라 웹 앱 URL을 index.html의 APPS_SCRIPT_URL에 입력해 주세요.'
+                    : 'Booking backend URL (APPS_SCRIPT_URL) is not configured yet.');
                 submitBtn.disabled = false;
                 submitBtn.textContent = translations[currentLang]['btn-confirm-booking'];
-            });
+                return;
+            }
+
+            try {
+                // Use text/plain to avoid CORS preflight with Google Apps Script Web Apps
+                const res = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        date: selectedDateStr,
+                        startHour: selectedStartHour,
+                        package: pkg.id,
+                        locationStyle: selectedLocationStyle,
+                        firstName, lastName, email, phone,
+                        notes: conceptNotes,
+                        signature,
+                        termsVersion: TERMS_VERSION,
+                        termsShown,
+                        lang: currentLang,
+                        botcheck: document.getElementById('botcheck').checked
+                    })
+                });
+                const data = await res.json();
+
+                if (data && data.success) {
+                    const bookingRef = data.bookingId;
+                    const depositAmt = `$${Number(data.deposit).toFixed(2)}`;
+                    document.getElementById('display-fname').textContent = firstName;
+                    document.getElementById('final-date').textContent = prettyDate;
+                    document.getElementById('final-time').textContent = timeRange;
+                    document.getElementById('display-booking-ref').textContent = bookingRef;
+                    document.getElementById('display-deposit-amount').textContent = depositAmt;
+
+                    if (data.expiresAtMelbourne) {
+                        document.getElementById('end-hold-deadline-msg').textContent = currentLang === 'KO'
+                            ? `선택하신 시간은 ${data.expiresAtMelbourne}까지 (${data.holdHours || 12}시간) 단독으로 임시 홀드됩니다. 입금 계좌와 예약번호(${bookingRef})가 이메일로 자동 발송되었으며, 기한 내 미입금 시 홀드는 자동 해제됩니다.`
+                            : `Your slot is exclusively held until ${data.expiresAtMelbourne} (${data.holdHours || 12} hours). Payment details and your Booking Reference (${bookingRef}) have been emailed to you. Unpaid holds release automatically.`;
+                    }
+
+                    document.getElementById('email-self-btn').href = buildSelfEmailLink({
+                        email, ref: bookingRef, date: prettyDate, timeRange,
+                        pkg: currentLang === 'KO' ? `${pkg.koName} (${pkg.hours}시간)` : `${pkg.enName} (${pkg.hours}h)`,
+                        deposit: depositAmt
+                    });
+
+                    // Refresh local availability cache immediately so returning to calendar shows the new hold + buffer
+                    activeBookings.push({
+                        date: selectedDateStr,
+                        start: selectedStartHour,
+                        end: selectedStartHour + pkg.hours,
+                        status: 'hold'
+                    });
+
+                    goToStep(4);
+                } else if (data && data.error === 'slot_taken') {
+                    alert(currentLang === 'KO'
+                        ? '방금 다른 고객이 이 시간대를 선택했습니다. 최신 예약 가능 시간으로 새로고침할게요.'
+                        : 'Sorry, another client just booked this time slot. Refreshing available times now.');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = translations[currentLang]['btn-confirm-booking'];
+                    selectedStartHour = null;
+                    await loadAvailability();
+                    goToStep(2);
+                } else {
+                    throw new Error((data && data.error) || 'failed');
+                }
+            } catch (err) {
+                alert(currentLang === 'KO' ? '전송 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.' : 'Failed to submit booking. Please try again in a moment.');
+                submitBtn.disabled = false;
+                submitBtn.textContent = translations[currentLang]['btn-confirm-booking'];
+            }
         }
 
-        // A mailto link addressed to the client themselves, so they keep the
-        // payment details without relying on a screenshot.
         function buildSelfEmailLink(d) {
             const ko = currentLang === 'KO';
-            const subject = ko ? `Dear Moment 예약 입금 정보 (${d.date})` : `Dear Moment booking – payment details (${d.date})`;
+            const subject = ko ? `Dear Moment 예약 입금 정보 (${d.ref})` : `Dear Moment booking – payment details (${d.ref})`;
             const lines = ko ? [
-                `촬영일: ${d.date}`,
-                `촬영 시간대: ${d.time}`,
-                `시작 시간: ${d.startTime}`,
+                `예약번호 (입금 메모): ${d.ref}`,
+                `촬영일시: ${d.date} · ${d.timeRange}`,
                 `패키지: ${d.pkg}`,
                 `예약금 (50%): ${d.deposit}`,
                 '',
@@ -1394,12 +1808,11 @@ ${termsShown}`;
                 'PayPal: dearmoment88@gmail.com',
                 '한국 계좌 송금: dearmoment88@gmail.com 또는 인스타그램 DM(@dear_moment88)으로 요청해 주세요.',
                 '',
-                '송금 메모(Reference)에 예약자 성함을 적어 주세요.',
-                '예약금 입금이 확인되면 촬영 날짜가 확정됩니다.',
+                `송금 메모(Reference)에 반드시 ${d.ref} 를 입력해 주세요.`,
+                '12시간 이내 예약금 입금이 확인되면 확정 이메일이 발송됩니다.',
             ] : [
-                `Shoot date: ${d.date}`,
-                `Preferred time: ${d.time}`,
-                `Start time: ${d.startTime}`,
+                `Booking Reference: ${d.ref}`,
+                `Date & Time: ${d.date} · ${d.timeRange}`,
                 `Package: ${d.pkg}`,
                 `Deposit (50%): ${d.deposit}`,
                 '',
@@ -1407,8 +1820,8 @@ ${termsShown}`;
                 'PayPal: dearmoment88@gmail.com',
                 'Korean bank transfer: request details at dearmoment88@gmail.com or Instagram DM (@dear_moment88).',
                 '',
-                'Please put your first & last name as the transfer reference.',
-                'Your date is confirmed once the deposit is received.',
+                `Please put ${d.ref} as the transfer reference.`,
+                'Your booking is confirmed once the deposit is received within 12 hours.',
             ];
             const to = d.email.replace(/[?&#\s]/g, '');
             return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
@@ -1417,8 +1830,10 @@ ${termsShown}`;
         function copyText(text, btn) {
             navigator.clipboard.writeText(text).then(() => {
                 const icon = btn.querySelector('i');
-                icon.className = 'fas fa-check text-green-500';
-                setTimeout(() => { icon.className = 'far fa-copy'; }, 1500);
+                if (icon) {
+                    icon.className = 'fas fa-check text-green-500';
+                    setTimeout(() => { icon.className = 'far fa-copy'; }, 1500);
+                }
             }).catch(() => {
                 alert(currentLang === 'KO' ? '복사에 실패했습니다. 직접 입력해 주세요.' : 'Copy failed. Please type it manually.');
             });
@@ -1426,10 +1841,16 @@ ${termsShown}`;
 
         function resetBooking() {
             selectedDateStr = null;
-            selectedDayOfWeek = null;
-            document.getElementById('bookingForm').reset();
+            selectedStartHour = null;
+            const form = document.getElementById('bookingForm');
+            if (form) form.reset();
+            const submitBtn = document.getElementById('submit-btn');
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = translations[currentLang]['btn-confirm-booking'];
+            }
             goToStep(1);
-            renderCalendar();
+            loadAvailability();
             showPage('home');
         }
 
@@ -1438,7 +1859,8 @@ ${termsShown}`;
             let savedLang = null;
             try { savedLang = localStorage.getItem('dmLang'); } catch (e) {}
             setLanguage(savedLang === 'KO' ? 'KO' : 'EN');
-            loadSheetBlockedDates();
+            initHistory();
+            loadAvailability();
         }
     </script>
 </body>
