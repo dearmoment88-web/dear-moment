@@ -235,6 +235,13 @@
             // File-number order (DSCF0001, DSCF0002, ...), numbers compared numerically
             photos.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
 
+            // Galleries shown newest-first (last file number at the top).
+            // Add a Drive folder ID here to reverse that client's gallery.
+            const REVERSED_FOLDERS = [
+                '1kBIn0oF8VXWxLW_NchsBnZsQ3ACQ6Hr7',
+            ];
+            if (REVERSED_FOLDERS.includes(FOLDER_ID)) photos.reverse();
+
             if (photos.length === 0) {
                 showError('이 갤러리에 사진이 없습니다.');
                 return;
