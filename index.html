@@ -1450,6 +1450,9 @@
                     } else if (pkg.id === 'Mini' && weekday && s === 12) {
                         status = 'filtered';
                         reason = 'weekday_lunch';
+                    } else if (pkg.id === 'Mini' && !weekday && s >= 17) {
+                        status = 'blocked';
+                        reason = 'weekend_evening';
                     }
                 }
                 slots.push({ start: s, end: e, gardenOk, status, reason });
